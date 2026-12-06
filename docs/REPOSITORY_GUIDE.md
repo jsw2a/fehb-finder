@@ -12,8 +12,6 @@ This repository is a curated public snapshot of FEHB Finder. Production developm
 | Geography inputs | OPM ZIP lists, Census 2020, and an older crosswalk of undocumented origin | The crosswalk and anything derived from it are excluded. The demo ZIP codes don't depend on it. |
 | Hosting | Netlify, published automatically from the private production branch | None active. The demo runs locally; a manual-only GitHub Pages workflow is included but not enabled. |
 
-**Name:** the project is called FEHB Finder. The app source in `fehb-compare/index.html` is kept identical to production, where the page header still shows the earlier working title, "FEHB Premium Tracker". The GitHub Pages build displays the FEHB Finder name.
-
 ## Folders
 
 ```

@@ -99,5 +99,5 @@ This public repository is a curated snapshot. It isn't connected to Netlify and 
 - `.github/workflows/pages.yml` runs only when started by hand (Actions → *Deploy demo to GitHub Pages* → *Run workflow*).
 - It first runs `demo/check_demo.py`, then `demo/build_pages.py`.
 - `build_pages.py` refuses to build unless `data.json` is the documented demo extract. It publishes exactly six files: the app's `index.html`, `style.css`, `app.js` and `data.json`, plus `demo.css` and `demo.js`.
-- In the published copy of `index.html` it uses the FEHB Finder name, adds a notice with the demo's coverage, sample ZIP buttons and links to the full site and this repository, and sets the full site as the canonical page. The app's JavaScript and CSS are not modified.
+- In the published copy of `index.html` it marks the page title as a demo, adds a notice with the demo's coverage, sample ZIP buttons and links to the full site and this repository, and sets the full site as the canonical page. The app's JavaScript and CSS are not modified.
 - All paths are relative (`./app.js`, `./data.json`), so the site works under the `/fehb-finder/` sub-path.

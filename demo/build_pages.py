@@ -4,7 +4,7 @@
 
 The web app's source in fehb-compare/ is not changed. This script copies its four files into
 --out and, in the copy of index.html only:
-  * uses the FEHB Finder name (the production page still shows its original working title);
+  * marks the page title as a demo;
   * adds a demonstration notice: limited coverage, sample ZIP codes to try, and links to the
     full site and the source repository (demo/pages/demo.css and demo.js);
   * points search engines to the full site as the canonical page.
@@ -43,10 +43,8 @@ NOTES = {'08087': 'shows a “Part of ZIP” plan'}
 
 # Exact text replaced in the copy of index.html (each must occur exactly as often as stated).
 REPLACE = [
-    ('<title>FEHB Premium Tracker — Compare Federal Health Insurance Premiums</title>',
-     '<title>FEHB Finder (demo) — Compare Federal Health Plans and Premiums</title>', 1),
-    ('<h1 class="landing-title">FEHB Premium Tracker</h1>', '<h1 class="landing-title">FEHB Finder</h1>', 1),
-    ('<h1 class="header-title">FEHB Premium Tracker</h1>', '<h1 class="header-title">FEHB Finder</h1>', 1),
+    ('<title>FEHB Finder — Compare Federal Health Insurance Premiums</title>',
+     '<title>FEHB Finder (demo) — Compare Federal Health Insurance Premiums</title>', 1),
     ('<div class="landing-badge">FEHB PREMIUM DATA</div>', '<div class="landing-badge">DEMONSTRATION · 27 SAMPLE ZIP CODES</div>', 1),
     ('<p class="landing-hint">Enter your 5-digit ZIP code to see plans available in your area.</p>',
      '<p class="landing-hint">This demo covers 27 sample ZIP codes. Pick one above or type it in. '

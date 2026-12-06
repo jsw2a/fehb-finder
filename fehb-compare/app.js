@@ -1,5 +1,5 @@
 /* =============================================
-   FEHB Premium Tracker — Application Logic
+   FEHB Finder — Application Logic
    Phase 4: Compare Table Layout, UX Polish,
             Accessibility, Best-Value Highlights,
             ZIP Display, Stats Year Labels,
