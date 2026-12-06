@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FEHB Premium Tracker — Compare Federal Health Insurance Premiums</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Skip to content (accessibility) -->
+  <a href="#planTable" class="skip-link">Skip to results</a>
+
+  <!-- LANDING STATE -->
+  <div id="landing" class="view active">
+    <div class="landing-container">
+      <div class="landing-badge">FEHB PREMIUM DATA</div>
+      <h1 class="landing-title">FEHB Premium Tracker</h1>
+      <p class="landing-subtitle">Compare federal health insurance premiums across plans and years.</p>
+      
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="zipInput" maxlength="5" placeholder="Enter ZIP code" autocomplete="off" inputmode="numeric" pattern="[0-9]*">
+          <button id="searchBtn" type="button">Search Plans</button>
+        </div>
+        <div id="zipError" class="zip-error"></div>
+      </div>
+      
+      <p class="landing-hint">Enter your 5-digit ZIP code to see plans available in your area.</p>
+      
+      <div class="landing-meta">
+        <span id="landingMeta"></span>
+        <p class="landing-disclaimer">Independent, unofficial website, not affiliated with OPM. Official plan brochures govern benefits and coverage.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS STATE -->
+  <div id="results" class="view">
+    <header class="results-header">
+      <div class="header-left">
+        <h1 class="header-title">FEHB Premium Tracker</h1>
+      </div>
+      <div class="header-right">
+        <button id="changeZipBtn" class="change-zip-btn" aria-label="Change ZIP code">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span id="changeZipLabel">Change ZIP</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="results-body">
+      <!-- Results info bar -->
+      <div class="results-info">
+        <div class="results-info-left">
+          <span class="zip-badge" id="zipBadge"></span>
+          <span class="plan-count" id="planCount"></span>
+        </div>
+      </div>
+
+      <!-- Controls bar -->
+      <div class="controls-bar">
+        <div class="controls-left">
+          <!-- Enrollment type pills -->
+          <div class="pill-group-row">
+            <span class="pill-group-label">Enrollment</span>
+            <div class="pill-group" id="enrollmentPills" role="group" aria-label="Enrollment type">
+              <button class="pill active" data-value="Self">Self</button>
+              <button class="pill" data-value="Self Plus One">Self Plus One</button>
+              <button class="pill" data-value="Self & Family">Self &amp; Family</button>
+            </div>
+          </div>
+          <!-- Plan type pills -->
+          <div class="pill-group-row">
+            <span class="pill-group-label">Plan Type</span>
+            <div class="pill-group" id="planTypePills" role="group" aria-label="Plan type">
+              <button class="pill active" data-value="All">All</button>
+              <button class="pill" data-value="Traditional">Traditional</button>
+              <button class="pill" data-value="HDHP">HDHP</button>
+              <button class="pill" data-value="CDHP">CDHP</button>
+            </div>
+          </div>
+          <!-- Plan structure pills -->
+          <div class="pill-group-row">
+            <span class="pill-group-label">Structure</span>
+            <div class="pill-group" id="planStructurePills" role="group" aria-label="Plan structure">
+              <button class="pill active" data-value="All">All</button>
+              <button class="pill" data-value="PPO">PPO</button>
+              <button class="pill" data-value="HMO">HMO</button>
+              <button class="pill" data-value="HMO/POS">HMO/POS</button>
+              <button class="pill" data-value="EPO">EPO</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls-right">
+          <!-- Premium view toggle -->
+          <div class="toggle-group" id="premiumToggle" role="group" aria-label="Premium shown">
+            <button class="toggle-btn active" data-value="emp">Employee Cost</button>
+            <button class="toggle-btn" data-value="total">Total Premium</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-card">
+          <div class="stat-label" id="statAvgLabel">Avg 1-Yr Change</div>
+          <div class="stat-value" id="statAvg">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="statMedianLabel">Median 1-Yr Change</div>
+          <div class="stat-value" id="statMedian">—</div>
+        </div>
+        <div class="stat-card stat-card-down">
+          <div class="stat-label">Premiums Decreased</div>
+          <div class="stat-value" id="statDecreased">—</div>
+        </div>
+        <div class="stat-card stat-card-up">
+          <div class="stat-label">Premiums Increased</div>
+          <div class="stat-value" id="statIncreased">—</div>
+        </div>
+      </div>
+
+      <!-- Search filter -->
+      <div class="filter-bar">
+        <div class="filter-input-wrap">
+          <svg class="filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="planFilter" placeholder="Filter plans by name…" autocomplete="off" aria-label="Filter plans by name">
+        </div>
+        <button class="benefits-toggle-btn" id="benefitsToggle" aria-label="Toggle benefits columns" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          Show Benefits
+        </button>
+        <div class="filter-info" id="filterInfo"></div>
+      </div>
+
+      <!-- Onboarding hint -->
+      <div class="row-hint" id="rowHint" style="display:none;" role="status">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span><strong>Tip:</strong> Click any row to expand plan details &amp; brochure · Check the box on up to 3 plans to compare them side by side</span>
+        <button class="row-hint-dismiss" aria-label="Dismiss tip">×</button>
+      </div>
+
+      <!-- Data table -->
+      <div class="table-wrap" id="tableWrap">
+        <table id="planTable" aria-label="FEHB plans available in this ZIP code">
+          <thead>
+            <tr id="tableHead"></tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="no-results" id="noResults" style="display:none;" aria-live="polite">
+          <div class="no-results-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/></svg>
+          </div>
+          <div class="no-results-title" id="noResultsTitle">No plans match your filters</div>
+          <div class="no-results-hint" id="noResultsHint">Try selecting a different plan type, enrollment type, or clearing the name filter.</div>
+          <button type="button" class="no-results-clear" id="clearFiltersBtn">Clear filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p><span id="footerMeta"></span>Data source: <a href="https://www.opm.gov/healthcare-insurance/healthcare/transparency-in-healthcare/public-use-files/" target="_blank" rel="noopener noreferrer">OPM FEHB Public Use Files</a>. Premiums shown are biweekly rates for active non-Postal federal employees. Benefits data (deductible, OOPM, HSA/HRA) reflects in-network values. Effective Annual Cost = (Biweekly Premium × 26) – HSA/HRA Passthrough; it is not your total expected health care spending, because it leaves out deductibles, copays, coinsurance and other out-of-pocket costs, and HRA credits can only be used for covered care.</p>
+      <p>Plan availability by ZIP code is approximate: ZIP codes may span counties, so confirm with the plan carrier that your address is in its service area. Some plans are open only to specific groups or require membership dues. The official plan brochure governs benefits and coverage. This is an independent, unofficial website, not affiliated with or endorsed by OPM or any health plan.</p>
+    </footer>
+  </div>
+
+  <!-- COMPARE BAR (fixed bottom) -->
+  <div class="compare-bar" id="compareBar" aria-live="polite" inert>
+    <span class="compare-bar-count" id="compareBarCount"></span>
+    <div class="compare-bar-actions">
+      <button class="compare-bar-btn compare-bar-btn-primary" id="compareBarBtn">Compare</button>
+      <button class="compare-bar-btn compare-bar-btn-ghost" id="compareBarClear">Clear</button>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div class="compare-overlay" id="compareOverlay" aria-modal="true" role="dialog" aria-labelledby="compareModalTitle">
+    <div class="compare-modal">
+      <div class="compare-modal-header">
+        <div>
+          <h2 class="compare-modal-title" id="compareModalTitle">Plan Comparison</h2>
+          <p class="compare-modal-sub" id="compareModalSub"></p>
+        </div>
+        <button class="compare-modal-close" id="compareModalClose" aria-label="Close comparison">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="compare-modal-viewport">
+        <div class="compare-modal-body" id="compareModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{
+ "_about": "Hand-maintained corrections and annotations applied on top of the official OPM files. Every entry must cite an official source. build_data.py records each applied override in data.json meta.overrides_applied.",
+ "plan_name": {
+  "_why": "OPM's 2027 'Plan Code Name' for these UPMC plan codes is a product label without the carrier name ('HDHP PPO', 'Standard HMO'). The OPM 2027 plan key 'Carrier Name' and the 2027 brochure 73-890 name the carrier 'UPMC Health Plan'.",
+  "8W": "UPMC Health Plan",
+  "UW": "UPMC Health Plan"
+ },
+ "benefits": [
+  {
+   "year": 2027,
+   "codes": [
+    "A84",
+    "P84"
+   ],
+   "field": "oopm",
+   "value": 6000,
+   "puf_value": 7000,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-881.pdf",
+   "quote": "Standard Option - For Self Only enrollment, your out-of-pocket maximum ... is $6000 for Self Only, $12,000 for Self Plus One, or $12,000 for Self and Family. (Section 4; repeated in the Summary of Benefits: \"$6,000 Self Only, $12,000 Self Plus One, $12,000 Self and Family\")"
+  },
+  {
+   "year": 2027,
+   "codes": [
+    "A85",
+    "A86",
+    "P85",
+    "P86"
+   ],
+   "field": "oopm",
+   "value": 12000,
+   "puf_value": 14000,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-881.pdf",
+   "quote": "Standard Option ... $12,000 for Self Plus One, or $12,000 for Self and Family."
+  },
+  {
+   "year": 2027,
+   "codes": [
+    "UX1"
+   ],
+   "field": "oopm",
+   "value": 6500,
+   "puf_value": 6000,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-017.pdf",
+   "quote": "... or $6,500 for Self Only, or $13,000 for Self Plus One or Self and Family enrollment (for the Basic Option) (Section 4; Summary of Benefits: \"Nothing after $6,500/Self Only or $13,000\")"
+  },
+  {
+   "year": 2027,
+   "codes": [
+    "KX1"
+   ],
+   "field": "hsa",
+   "value": 509.21,
+   "puf_value": 42.43,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-776.pdf",
+   "quote": "TakeCare HDHP: the PUF \"Medical account contribution\" holds the MONTHLY HSA pass-through ($42.43 / $102.45 / $113.77); every other plan and TakeCare in 2024-2025 report the annual amount. Brochure: \"In 2027 we will give you an HRA credit of $509.21 per year for a Self Only enrollment or $1,229.35 per year for a Self Plus One enrollment or $1,365.20 per year for a Self and Family\" (HSA: $42.43 / $102.45 / $113.77 per month). The site subtracts this value from the annual premium, so it must be annual."
+  },
+  {
+   "year": 2027,
+   "codes": [
+    "KX3"
+   ],
+   "field": "hsa",
+   "value": 1229.35,
+   "puf_value": 102.45,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-776.pdf",
+   "quote": "Self Plus One; see KX1."
+  },
+  {
+   "year": 2027,
+   "codes": [
+    "KX2"
+   ],
+   "field": "hsa",
+   "value": 1365.2,
+   "puf_value": 113.77,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-776.pdf",
+   "quote": "Self and Family; see KX1."
+  },
+  {
+   "year": 2026,
+   "codes": [
+    "KX1"
+   ],
+   "field": "hsa",
+   "value": 444.99,
+   "puf_value": 37.08,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2026/brochures/73-776.pdf",
+   "quote": "Same issue in 2026. 2026 brochure 73-776 (sha256 14cd03073f184460c94749b742ced1166fce7367f91d3ecb1bb51b269d1a13b6): \"For 2026, your HRA annual credit is $444.99 / $1,074.26 / $1,192.95\" (HSA pass-through $37.08 / $89.52 / $99.41 per month)."
+  },
+  {
+   "year": 2026,
+   "codes": [
+    "KX3"
+   ],
+   "field": "hsa",
+   "value": 1074.26,
+   "puf_value": 89.52,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2026/brochures/73-776.pdf",
+   "quote": "Self Plus One; see 2026 KX1."
+  },
+  {
+   "year": 2026,
+   "codes": [
+    "KX2"
+   ],
+   "field": "hsa",
+   "value": 1192.95,
+   "puf_value": 99.41,
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2026/brochures/73-776.pdf",
+   "quote": "Self and Family; see 2026 KX1."
+  }
+ ],
+ "eligibility": {
+  "_why": "OPM's 2027 plan information pages list plans 40 and 43 under 'Nationwide Fee-for-Service Plans Open Only to Specific Groups'. Membership requirements are quoted from each plan's official 2027 brochure. OPM's comparison tool does not flag any of these.",
+  "40": {
+   "restricted": true,
+   "note": "Open only to specific groups: membership in the American Foreign Service Protective Association, limited to Foreign Service personnel and certain direct-hire employees of State, Defense, Homeland Security, USAID and other listed agencies.",
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/72-001.pdf"
+  },
+  "43": {
+   "restricted": true,
+   "note": "Closed plan: only for annuitants who live in Panama and are members of the Association of Retirees of the Panama Canal Area (former Panama Canal Zone employees).",
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/72-004.pdf"
+  },
+  "47": {
+   "restricted": false,
+   "note": "Requires membership or associate membership in the American Postal Workers Union ($35 annual associate membership fee, billed by APWU).",
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-004.pdf"
+  },
+  "45": {
+   "restricted": false,
+   "note": "Enrolling makes you an associate member of the National Postal Mail Handlers Union; associate membership dues are $52 per year.",
+   "source": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-007.pdf"
+  }
+ },
+ "county_fips_remap": {
+  "_why": "Obsolete or renamed county codes found in the legacy ZIP-to-county file, mapped to their Census 2020 equivalents (Miami-Dade 12025->12086, Bedford City VA merged into Bedford County, Shannon County SD renamed Oglala Lakota, and Alaska borough/census-area changes). Codes that split map to every successor. DC has a single county-equivalent (11001); the legacy file uses invalid DC codes 11031/11033.",
+  "12025": [
+   "12086"
+  ],
+  "51515": [
+   "51019"
+  ],
+  "46113": [
+   "46102"
+  ],
+  "02201": [
+   "02198"
+  ],
+  "02270": [
+   "02158"
+  ],
+  "02140": [
+   "02188"
+  ],
+  "02010": [
+   "02013",
+   "02016"
+  ],
+  "02231": [
+   "02230",
+   "02105",
+   "02282"
+  ],
+  "02261": [
+   "02063",
+   "02066"
+  ],
+  "02280": [
+   "02195",
+   "02275"
+  ],
+  "11031": [
+   "11001"
+  ],
+  "11033": [
+   "11001"
+  ]
+ },
+ "military_zip_prefixes": {
+  "_why": "APO/FPO military mail ZIPs. The legacy crosswalk assigned them to New York County, San Francisco or Miami-Dade (where military mail is routed), which made local HMOs appear for overseas addresses. OPM's comparison tool returns no plans for these ZIPs (audit/opm_tool_snapshots/09021.json, 34002.json, 96601.json, 09099.json). Only nationwide plans are shown.",
+  "AE": [
+   "090",
+   "091",
+   "092",
+   "093",
+   "094",
+   "095",
+   "096",
+   "097",
+   "098"
+  ],
+  "AA": [
+   "340"
+  ],
+  "AP": [
+   "962",
+   "963",
+   "964",
+   "965",
+   "966"
+  ]
+ }
+}

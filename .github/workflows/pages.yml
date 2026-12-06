@@ -1,0 +1,40 @@
+# Deploys the FEHB Finder demonstration to GitHub Pages (https://jsw2a.github.io/fehb-finder/).
+#
+# Manual only: it runs when you click "Run workflow" on the Actions tab, never on push, so
+# nothing is published until you choose to. Before the first run, the repository must be public
+# and Settings -> Pages -> Source must be set to "GitHub Actions".
+#
+# Only the files written by demo/build_pages.py are published (index.html, style.css, app.js,
+# data.json, demo.css, demo.js). The build refuses to run unless data.json is the demo extract.
+name: Deploy demo to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the demo data with the production validator
+        run: python3 demo/check_demo.py
+      - name: Build the demo site
+        run: python3 demo/build_pages.py --out _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

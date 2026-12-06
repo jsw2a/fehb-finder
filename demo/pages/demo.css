@@ -1,0 +1,65 @@
+/* FEHB Finder GitHub Pages demonstration: notice bar and sample ZIP buttons.
+   Uses the site's own colour variables from style.css. */
+.demo-banner {
+  background: var(--amber-bg);
+  border-bottom: 1px solid #E9D9A8;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.demo-banner-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.6rem 2rem 0.7rem;
+}
+.demo-banner-text { margin: 0 0 0.45rem; }
+.demo-banner a { color: var(--navy); font-weight: 600; }
+.demo-cta {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--navy);
+  color: #fff !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.demo-cta:hover, .demo-cta:focus-visible { background: var(--navy-light); }
+.demo-src { margin-left: 0.6rem; white-space: nowrap; }
+.demo-zips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.demo-try { font-weight: 600; margin-right: 0.15rem; }
+.demo-zip {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.demo-zip:hover { border-color: var(--navy-muted); }
+.demo-zip:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.demo-zip-code { font-weight: 600; font-variant-numeric: tabular-nums; }
+.demo-more { display: inline-block; }
+.demo-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 0.15rem 0.35rem;
+}
+.demo-more-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.demo-notfound { margin-top: 0.35rem; font-size: 0.875rem; color: var(--text-secondary); }
+.demo-notfound a { color: var(--navy); font-weight: 600; }
+/* The landing page fills the screen below the notice, not under it */
+.demo-site .landing-container { min-height: calc(100vh - 6.5rem); }
+
+@media (max-width: 640px) {
+  .demo-banner-inner { padding: 0.55rem 1rem 0.6rem; }
+  .demo-cta { margin: 0.35rem 0 0; }
+  .demo-src { display: inline-block; margin: 0.35rem 0 0 0.6rem; }
+  .demo-zip:nth-of-type(n+5) { display: none; }      /* phones: 4 featured buttons + the full list */
+  .demo-more-list .demo-zip { display: inline-block; }
+}
+.demo-site .landing-hint a { color: var(--navy); font-weight: 600; }

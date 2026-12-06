@@ -1,0 +1,1105 @@
+{
+ "year": 2027,
+ "note": "Official OPM 2027 FEHB brochures. status=verified means the PDF was downloaded and its text confirms plan year 2027, the RI number, the carrier and every listed enrollment code (audit/tools/verify_brochures.py).",
+ "brochures": {
+  "71-004": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-004.pdf",
+   "sha256": "e387be75579d06eb08129afa5af8b6f5c1dee7c16499f2e9dba1fda0bbe9313c",
+   "status": "verified",
+   "codes": [
+    "471",
+    "472",
+    "473",
+    "474",
+    "475",
+    "476"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "71-005": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-005.pdf",
+   "sha256": "644b3d3f8bfd71d843023d683ea406eb181cd5f05730d44d2ddf73777bbacccc",
+   "status": "verified",
+   "codes": [
+    "104",
+    "105",
+    "106",
+    "111",
+    "112",
+    "113"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "71-006": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-006.pdf",
+   "sha256": "6aacdce191d1fc655306ba48ee65ee4e82df34f028a8570e851cecd88c198b24",
+   "status": "verified",
+   "codes": [
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "71-007": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-007.pdf",
+   "sha256": "db1cfb08a8e8f12b6ab4edbc5ffca9878c84570b4533ed3fa4502e90962de965",
+   "status": "verified",
+   "codes": [
+    "454",
+    "455",
+    "456"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": false,
+    "all_codes_in_text": true
+   },
+   "manual_review": "Cover reads \"MHBP ... 2027 ... Standard Option\"; automated carrier-name check failed only because the plan key calls it \"MHBP Standard Option\". Reviewed 2026-12-06."
+  },
+  "71-014": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-014.pdf",
+   "sha256": "3bf3c6e0ae7a076cb04c2af8a885fee23a1605fb04f8248ce9bad2d59db6c2ad",
+   "status": "verified",
+   "codes": [
+    "341",
+    "342",
+    "343"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": false,
+    "all_codes_in_text": true
+   },
+   "manual_review": "Cover reads \"G.E.H.A Benefit Plan ... 2027 ... High Deductible Health Plan\"; automated check failed on the \"G.E.H.A\" spelling. Reviewed 2026-12-06."
+  },
+  "71-015": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-015.pdf",
+   "sha256": "373640462e80bfbc4dd35c3efd13f6febdfbc1d3e819c4a79eb5f10268445f7f",
+   "status": "verified",
+   "codes": [
+    "441",
+    "442",
+    "443",
+    "444",
+    "445",
+    "446"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "71-017": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-017.pdf",
+   "sha256": "8c1289a77c3552f1e1ecdff57619dd46c7a8360a51a57ff9ed98abc11c02a1ae",
+   "status": "verified",
+   "codes": [
+    "131",
+    "132",
+    "133"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "71-018": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-018.pdf",
+   "sha256": "a7aaf38c83b3e5efbc4690ece689ac092c677c9582aece4eb8df8d4009536dd4",
+   "status": "verified",
+   "codes": [
+    "251",
+    "252",
+    "253",
+    "254",
+    "255",
+    "256"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "71-028": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/71-028.pdf",
+   "sha256": "e989820f83d87f0b4aa63dfd745f38851e2bfaa3a7b3846f2a8341149d7d693e",
+   "status": "verified",
+   "codes": [
+    "421",
+    "422",
+    "423",
+    "424",
+    "425",
+    "426"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "72-001": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/72-001.pdf",
+   "sha256": "1b873afbc9ea227a53a0d6ad4bdffbf7b5017d9ac4cdd1ddadcf922e6e75aa14",
+   "status": "verified",
+   "codes": [
+    "401",
+    "402",
+    "403"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "72-004": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/72-004.pdf",
+   "sha256": "026ab040f610681a219306bf0a64f324e8d64b9a092e4aff7e15fcb71d1fdca6",
+   "status": "verified",
+   "codes": [
+    "431",
+    "432",
+    "433"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-003": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-003.pdf",
+   "sha256": "801a3c2e015876c3bb3b446050ad3657b1aa699cee7a91176a8764933dabb1a9",
+   "status": "verified",
+   "codes": [
+    "591",
+    "592",
+    "593",
+    "594",
+    "595",
+    "596",
+    "KC1",
+    "KC2",
+    "KC3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-004": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-004.pdf",
+   "sha256": "179cfa6e2140f5ae0b3b63dec9c73bdb7d13b222005338a4ea32d7e2db7ed27e",
+   "status": "verified",
+   "codes": [
+    "571",
+    "572",
+    "573",
+    "574",
+    "575",
+    "576",
+    "AM1",
+    "AM2",
+    "AM3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-005": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-005.pdf",
+   "sha256": "b52005633bc97ecab6590b0a7e64684fc60b7060fb084ebb88268f7fe495d29a",
+   "status": "verified",
+   "codes": [
+    "631",
+    "632",
+    "633",
+    "634",
+    "635",
+    "636"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-009": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-009.pdf",
+   "sha256": "c1a7712993f83a29ab076578303242747cb212964e12c9f7c99e841fb7d1ddd0",
+   "status": "verified",
+   "codes": [
+    "V31",
+    "V32",
+    "V33",
+    "V34",
+    "V35",
+    "V36"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-010": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-010.pdf",
+   "sha256": "774543ec3741ec1fde392598abcb3b40ee12c92bf8a78e7c32f2d8a99dbbaf76",
+   "status": "verified",
+   "codes": [
+    "871",
+    "872",
+    "873",
+    "874",
+    "875",
+    "876"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-012": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-012.pdf",
+   "sha256": "5df059c878322460c2069b83fe739957eecc67586239e65e83703774de8c772f",
+   "status": "verified",
+   "codes": [
+    "541",
+    "542",
+    "543",
+    "544",
+    "545",
+    "546",
+    "PT4",
+    "PT5",
+    "PT6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-015": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-015.pdf",
+   "sha256": "719d2c3d74635d19b937dfd4f2fcc9f3bd008230949155a8047cf79cc9379120",
+   "status": "verified",
+   "codes": [
+    "521",
+    "522",
+    "523",
+    "GY4",
+    "GY5",
+    "GY6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-016": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-016.pdf",
+   "sha256": "978f08f28613eea63d558ca33569bd0030030ade969f5b538922e605842e6d15",
+   "status": "verified",
+   "codes": [
+    "891",
+    "892",
+    "893"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-017": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-017.pdf",
+   "sha256": "b9b0f21fc1086b45c52029d18b5a7f94182a1c939d334342ff2b39e8453fc9a4",
+   "status": "verified",
+   "codes": [
+    "644",
+    "645",
+    "646",
+    "UX1",
+    "UX2",
+    "UX3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-019": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-019.pdf",
+   "sha256": "6e61cae232dac440366042d3d29525ff99115b2896760fa793d5661b0f1d32a3",
+   "status": "verified",
+   "codes": [
+    "651",
+    "652",
+    "653",
+    "654",
+    "655",
+    "656",
+    "N41",
+    "N42",
+    "N43"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-047": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-047.pdf",
+   "sha256": "71779f9e392790b6d2cc3e553b2295ed28c8e326121db877fa321a73499035d2",
+   "status": "verified",
+   "codes": [
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "T71",
+    "T72",
+    "T73"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-051": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-051.pdf",
+   "sha256": "f2185410adb3a5dd23f892a92f3ec1c2e70f5ed9c17132e8b29fe7cb61209329",
+   "status": "verified",
+   "codes": [
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-052": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-052.pdf",
+   "sha256": "9d9c21c0e949443a9e27cc26b898b617445d1294a1aa0577a3687294f31c006c",
+   "status": "verified",
+   "codes": [
+    "JN1",
+    "JN2",
+    "JN3",
+    "JN4",
+    "JN5",
+    "JN6",
+    "QQ4",
+    "QQ5",
+    "QQ6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-061": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-061.pdf",
+   "sha256": "f44b7a7a41c1a79be40e16536feac10471306fe3f27008ef9d3b7a2084ad1d8d",
+   "status": "verified",
+   "codes": [
+    "WJ1",
+    "WJ2",
+    "WJ3",
+    "WJ4",
+    "WJ5",
+    "WJ6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-100": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-100.pdf",
+   "sha256": "98ab85510a4d3b7e2d79302b3de067ca55917d3128d12dc022c5c0282443bf04",
+   "status": "verified",
+   "codes": [
+    "JP1",
+    "JP2",
+    "JP3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-129": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-129.pdf",
+   "sha256": "7368427551705eb16cafef15b4d4b71ef75cbbcb955fb3e809998211072b9d73",
+   "status": "verified",
+   "codes": [
+    "NM1",
+    "NM2",
+    "NM3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-197": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-197.pdf",
+   "sha256": "dde5cea5090300ffdb3ae17188979159530d2970e43d0509ca556a6102538bcc",
+   "status": "verified",
+   "codes": [
+    "EA1",
+    "EA2",
+    "EA3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-321": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-321.pdf",
+   "sha256": "33fda03cf7d329fbc58a27d28ff7b9489148c884d036730f57055f86c0d4f0c2",
+   "status": "verified",
+   "codes": [
+    "F81",
+    "F82",
+    "F83",
+    "F84",
+    "F85",
+    "F86",
+    "LA1",
+    "LA2",
+    "LA3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-563": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-563.pdf",
+   "sha256": "5269a88a636c280169fc759f59ac9df288d3e35dacdcd8cff0731c4b791608e4",
+   "status": "verified",
+   "codes": [
+    "P21",
+    "P22",
+    "P23",
+    "PS1",
+    "PS2",
+    "PS3",
+    "PS4",
+    "PS5",
+    "PS6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-564": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-564.pdf",
+   "sha256": "61d3df157523c95a3dd0ce55f0b4414c9964dba9fd5e52ea507a70f11be3dd96",
+   "status": "verified",
+   "codes": [
+    "9K1",
+    "9K2",
+    "9K3",
+    "9K4",
+    "9K5",
+    "9K6",
+    "DK4",
+    "DK5",
+    "DK6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-718": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-718.pdf",
+   "sha256": "c63d71328e5007d47e36a48ae5387415b6dbfedc16314e05c126ac8add29dbb3",
+   "status": "verified",
+   "codes": [
+    "2G4",
+    "2G5",
+    "2G6",
+    "B61",
+    "B62",
+    "B63",
+    "B64",
+    "B65",
+    "B66"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-776": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-776.pdf",
+   "sha256": "369206df7fdb2ac0d0fd3ee589e98d82bf260d01693353550e5d2cbaf4be0aee",
+   "status": "verified",
+   "codes": [
+    "JK1",
+    "JK2",
+    "JK3",
+    "JK4",
+    "JK5",
+    "JK6",
+    "KX1",
+    "KX2",
+    "KX3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-797": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-797.pdf",
+   "sha256": "0402393590fdc2d6583cb1647f89f4887d18a44d01f56613e84f8b9bf9b0aa98",
+   "status": "verified",
+   "codes": [
+    "8W4",
+    "8W5",
+    "8W6",
+    "UW4",
+    "UW5",
+    "UW6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-806": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-806.pdf",
+   "sha256": "b0cffea09cc217005dbb3c57ded5dc24f3ac58facbd845421764537e7f23e3b2",
+   "status": "verified",
+   "codes": [
+    "2X1",
+    "2X2",
+    "2X3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": false,
+    "all_codes_in_text": true
+   },
+   "manual_review": "Cover reads \"Aetna HMO ... 2027 ... (High Option)\"; OPM renamed Aetna Open Access to \"Aetna HMO\" in its 2026+ plan names. Reviewed 2026-12-06."
+  },
+  "73-822": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-822.pdf",
+   "sha256": "a23d26ada26a79f934e354857d7fc6ec03bccda4145dbbb668a103b9c8542331",
+   "status": "verified",
+   "codes": [
+    "621",
+    "622",
+    "623",
+    "624",
+    "625",
+    "626",
+    "FL1",
+    "FL2",
+    "FL3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-828": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-828.pdf",
+   "sha256": "351100603193044bc772039cf462c00606a21cddbe29e406f26464c60dff1d60",
+   "status": "verified",
+   "codes": [
+    "224",
+    "225",
+    "226",
+    "N61",
+    "N62",
+    "N63"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-849": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-849.pdf",
+   "sha256": "7d165543a36243ed96c91c9de35a45047dfc34cac3bb6cad2fc4f5e1c6e06188",
+   "status": "verified",
+   "codes": [
+    "AJ1",
+    "AJ2",
+    "AJ3",
+    "GG4",
+    "GG5",
+    "GG6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-851": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-851.pdf",
+   "sha256": "202ace126a0103786219dfce12dcc380645cbb7886a30cac6bbe62371f32e5d2",
+   "status": "verified",
+   "codes": [
+    "JC1",
+    "JC2",
+    "JC3",
+    "JC4",
+    "JC5",
+    "JC6",
+    "JR1",
+    "JR2",
+    "JR3",
+    "JR4",
+    "JR5",
+    "JR6",
+    "P31",
+    "P32",
+    "P33",
+    "P34",
+    "P35",
+    "P36"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-860": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-860.pdf",
+   "sha256": "97aa9e2ab674cae9d23a5d0831054c631cc297c2820aa5071ceb6ff9f0331222",
+   "status": "verified",
+   "codes": [
+    "DH1",
+    "DH2",
+    "DH3",
+    "DH4",
+    "DH5",
+    "DH6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-865": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-865.pdf",
+   "sha256": "dc83c1e1bfcc6b376e434f54a3cd291987c5630fd579e38e5733e480b116d3ba",
+   "status": "verified",
+   "codes": [
+    "SF4",
+    "SF5",
+    "SF6",
+    "WX1",
+    "WX2",
+    "WX3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-874": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-874.pdf",
+   "sha256": "5813b988e797ebf958f28b9bb9a9702f0a3d18c13c808ccf3971dfc7920e4f7a",
+   "status": "verified",
+   "codes": [
+    "B41",
+    "B42",
+    "B43",
+    "B44",
+    "B45",
+    "B46"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-877": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-877.pdf",
+   "sha256": "12cc1d38396a9eaed9f5efde94a060797befd6c95d2393cd9a4bff0b50e6c433",
+   "status": "verified",
+   "codes": [
+    "B31",
+    "B32",
+    "B33"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-879": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-879.pdf",
+   "sha256": "a6747c32deeeb1ecaf02b22d0294dffe3e96596c77d273ddafe0d1ad1b70ee98",
+   "status": "verified",
+   "codes": [
+    "EP1",
+    "EP2",
+    "EP3",
+    "EP4",
+    "EP5",
+    "EP6",
+    "F51",
+    "F52",
+    "F53",
+    "F54",
+    "F55",
+    "F56",
+    "G51",
+    "G52",
+    "G53",
+    "G54",
+    "G55",
+    "G56",
+    "H41",
+    "H42",
+    "H43",
+    "H44",
+    "H45",
+    "H46",
+    "JS1",
+    "JS2",
+    "JS3",
+    "JS4",
+    "JS5",
+    "JS6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-881": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-881.pdf",
+   "sha256": "316e9ee2f2a6b186d383729aebe482600051ba59be66e4e22c245d43aadec990",
+   "status": "verified",
+   "codes": [
+    "A81",
+    "A82",
+    "A83",
+    "A84",
+    "A85",
+    "A86",
+    "P81",
+    "P82",
+    "P83",
+    "P84",
+    "P85",
+    "P86",
+    "RE1",
+    "RE2",
+    "RE3",
+    "YZ1",
+    "YZ2",
+    "YZ3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-889": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-889.pdf",
+   "sha256": "a48ecd93b92910ec8ee7420a2a11f4eca534ce45028b3484f64f72aaeb2fc7e5",
+   "status": "verified",
+   "codes": [
+    "NZ1",
+    "NZ2",
+    "NZ3",
+    "NZ4",
+    "NZ5",
+    "NZ6",
+    "YV1",
+    "YV2",
+    "YV3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-890": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-890.pdf",
+   "sha256": "871317a656f4046ba2c745e4dbc4f5c8a7a7fe14d5712e9952f2e4f1e8c471f0",
+   "status": "verified",
+   "codes": [
+    "LR1",
+    "LR2",
+    "LR3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-891": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-891.pdf",
+   "sha256": "4d762547588b4658cdf4cede2ea46afbf5e98cc57c28c920698f6ac473a6495e",
+   "status": "verified",
+   "codes": [
+    "V41",
+    "V42",
+    "V43"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-899": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-899.pdf",
+   "sha256": "1e9fa3caa40bbaca3f0a2b2901c48bf58dee54a2c6161aedfa6ecb5a49b43880",
+   "status": "verified",
+   "codes": [
+    "YF1",
+    "YF2",
+    "YF3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-905": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-905.pdf",
+   "sha256": "ce227115193ef679a6718a0632a8351dfbcdff4a66a78516f899c6f80ffd311c",
+   "status": "verified",
+   "codes": [
+    "AS1",
+    "AS2",
+    "AS3"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-906": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-906.pdf",
+   "sha256": "ea318b511bf8bcf88490bb5e69a331a4df56467d4c2b53a61f9e1c7e448d01d9",
+   "status": "verified",
+   "codes": [
+    "Z24",
+    "Z25",
+    "Z26"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-936": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-936.pdf",
+   "sha256": "7134e6a81cf744863ec17364bd21c8d96d45faae1a8589f9e7f2fcc465df47ab",
+   "status": "verified",
+   "codes": [
+    "W51",
+    "W52",
+    "W53"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  },
+  "73-937": {
+   "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/73-937.pdf",
+   "sha256": "5e89b93746921186d1b83635c1f896082e8eaa6b50703f96e2f994aee1ef3886",
+   "status": "verified",
+   "codes": [
+    "YJ1",
+    "YJ2",
+    "YJ3",
+    "YJ4",
+    "YJ5",
+    "YJ6"
+   ],
+   "checks": {
+    "readable": true,
+    "cover_says_2027": true,
+    "ri_matches": true,
+    "carrier_named": true,
+    "all_codes_in_text": true
+   }
+  }
+ }
+}

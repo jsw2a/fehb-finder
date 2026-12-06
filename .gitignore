@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets and tool state (never commit)
+.env
+.netlify/
+.claude/
+
+# Local outputs of the audit tools
+*.out.json
+audit-output/
+
+# Node (optional browser checks)
+node_modules/
+package.json
+package-lock.json
+
+# Local GitHub Pages builds
+_site/
+_site-shots/
