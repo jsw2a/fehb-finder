@@ -3,7 +3,7 @@
 Compare Federal Employees Health Benefits (FEHB) plans and premium changes by ZIP code.
 
 **Live application:** [www.fehbfinder.com](https://www.fehbfinder.com/) (43,055 searchable ZIP codes)<br>
-**Interactive demo:** [jsw2a.github.io/fehb-finder](https://jsw2a.github.io/fehb-finder/) (27 sample ZIP codes, built from this repository)
+**Local demo:** a 27-ZIP demonstration runs from this repository with one command (see [Run the demo locally](#run-the-demo-locally))
 
 ![FEHB Finder results for ZIP code 22201 (Arlington, VA): 35 plans with three years of premiums, year-over-year changes and benefits](docs/images/results-desktop.png)
 
@@ -41,7 +41,7 @@ Details: [Data sources and validation](docs/DATA_AND_VALIDATION.md) · [Correcte
 | Data pipeline | Python, pandas, openpyxl. Builds one `data.json` from checksummed official files, applies cited corrections and validates the result. |
 | Web app | HTML, CSS and vanilla JavaScript. No framework and no server: filtering and calculations run in the browser. |
 | Verification | pytest test cases; an independent Python parser; Playwright browser assertions in Chromium |
-| Hosting | Production on Netlify. Demo on GitHub Pages, deployed by a GitHub Actions workflow that runs only when started by hand. |
+| Hosting | Netlify, for the live application. A manual-only GitHub Pages workflow for the demo is included but not activated. |
 
 ```mermaid
 flowchart LR
@@ -51,7 +51,7 @@ flowchart LR
   OV["overrides.json<br/>cited corrections"] --> B
   B["build_data.py<br/>validate.py"] --> D[("data.json")]
   D --> P["www.fehbfinder.com<br/>Netlify · 43,055 ZIP codes"]
-  D -->|"27-ZIP demo extract<br/>same results without the crosswalk"| G["GitHub Pages demo"]
+  D -->|"27-ZIP demo extract<br/>same results without the crosswalk"| G["Local demo<br/>Pages workflow prepared, not active"]
 ```
 
 The dashed line is a fallback that only the production site uses, for about 8,900 ZIP codes (mostly PO-box and other non-residential ZIP codes) that the Census file does not cover. The demo does not depend on it. See [Architecture](docs/ARCHITECTURE.md).
@@ -81,7 +81,7 @@ Requires Python 3.9 or later.
 python -m http.server 8000 --directory fehb-compare
 ```
 
-Then open http://localhost:8000/#22201. To run the tests and validation, or to build the GitHub Pages version, see the [Repository guide](docs/REPOSITORY_GUIDE.md).
+Then open http://localhost:8000/#22201. To run the tests and validation, or to build the optional GitHub Pages version (prepared but not published), see the [Repository guide](docs/REPOSITORY_GUIDE.md).
 
 ## Documentation
 

@@ -21,7 +21,7 @@ flowchart TB
   end
   subgraph Demo["Demo: this repository"]
     direction LR
-    X["Demo data.json<br/>all plans · 27 ZIP codes"] --> P["build_pages.py<br/>manual GitHub Actions run"] --> W["jsw2a.github.io/fehb-finder"]
+    X["Demo data.json<br/>all plans · 27 ZIP codes"] --> P["build_pages.py<br/>local or manual GitHub Actions run"] --> W["Optional GitHub Pages site<br/>prepared, not active"]
   end
   D --> G
   D -->|"27-ZIP extract"| X
@@ -94,7 +94,7 @@ A single-page app in one JavaScript file (`app.js`, about 1,600 lines) with no d
 
 The production repository's main branch is connected to Netlify. Every update to that branch publishes the `fehb-compare/` folder exactly as committed. There's no build command on the server, so the validated files are the deployed files. Raw data, audit evidence and tools stay outside `fehb-compare/` and are never served.
 
-This public repository is a curated snapshot. It isn't connected to Netlify. Its only deployment is the **GitHub Pages demonstration** at https://jsw2a.github.io/fehb-finder/:
+This public repository is a curated snapshot. It isn't connected to Netlify and has no active deployment. The 27-ZIP demonstration runs locally (see the [Repository guide](REPOSITORY_GUIDE.md#running-it)). A **GitHub Pages configuration** for it is included for possible future use but is not enabled:
 
 - `.github/workflows/pages.yml` runs only when started by hand (Actions → *Deploy demo to GitHub Pages* → *Run workflow*).
 - It first runs `demo/check_demo.py`, then `demo/build_pages.py`.

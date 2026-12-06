@@ -10,7 +10,7 @@ This repository is a curated public snapshot of FEHB Finder. Production developm
 | `data.json` | 43,055 ZIP codes | Demo extract: every plan record for 2024–2027, with geography for 27 sample ZIP codes (`meta.demo` lists them) |
 | Data pipeline (`pipeline/`) | Full rebuild | Full source code. A rebuild needs inputs that aren't included (see [NOTICE](../NOTICE.md)). |
 | Geography inputs | OPM ZIP lists, Census 2020, and an older crosswalk of undocumented origin | The crosswalk and anything derived from it are excluded. The demo ZIP codes don't depend on it. |
-| Hosting | Netlify, published automatically from the private production branch | GitHub Pages demo, deployed only when its workflow is run by hand |
+| Hosting | Netlify, published automatically from the private production branch | None active. The demo runs locally; a manual-only GitHub Pages workflow is included but not enabled. |
 
 **Name:** the project is called FEHB Finder. The app source in `fehb-compare/index.html` is kept identical to production, where the page header still shows the earlier working title, "FEHB Premium Tracker". The GitHub Pages build displays the FEHB Finder name.
 
@@ -24,7 +24,7 @@ audit/             independent reference parser and its output, browser and UI c
                    evidence for the corrected values
 demo/              check_demo.py (production validator on the demo data), build_pages.py + pages/
                    (GitHub Pages build), check_pages.js (demo-feature checks)
-.github/workflows/ pages.yml: deploys the demo to GitHub Pages, only when run by hand
+.github/workflows/ pages.yml: optional GitHub Pages deployment of the demo, manual only (not enabled)
 docs/              architecture, data and validation, development process, this guide, screenshots
 ```
 
@@ -86,7 +86,7 @@ node demo/check_pages.js http://localhost:8001/fehb-finder/ audit-output
 
 ## Checks and results in this repository
 
-December 2026, against the GitHub Pages build served at `/fehb-finder/`:
+December 2026, against a local build of the GitHub Pages version served at `/fehb-finder/`:
 
 | Check | Kind | Result |
 |---|---|---|
@@ -96,6 +96,6 @@ December 2026, against the GitHub Pages build served at `/fehb-finder/`:
 | Layout and accessibility (`ui_final_check.js`) | Assertions | 449 checks, 0 failures |
 | Demo features (`demo/check_pages.js`) | Assertions | 30 checks on desktop and phone (notice, links, sample ZIP buttons, name, "not in this demo" hint), 0 failures |
 
-## GitHub Pages deployment
+## Optional GitHub Pages deployment (not active)
 
-`.github/workflows/pages.yml` runs only when started by hand (**Actions → Deploy demo to GitHub Pages → Run workflow**). It runs `demo/check_demo.py`, then `demo/build_pages.py`, and publishes exactly six files: `index.html`, `style.css`, `app.js`, `data.json`, `demo.css` and `demo.js`. The build refuses to run unless `data.json` is the documented 27-ZIP demo extract. See [Architecture](ARCHITECTURE.md#deployment).
+GitHub Pages is not enabled for this repository; the configuration is kept for possible future use. If it is enabled (Settings → Pages → Source: GitHub Actions), `.github/workflows/pages.yml` runs only when started by hand (**Actions → Deploy demo to GitHub Pages → Run workflow**). It runs `demo/check_demo.py`, then `demo/build_pages.py`, and publishes exactly six files: `index.html`, `style.css`, `app.js`, `data.json`, `demo.css` and `demo.js`. The build refuses to run unless `data.json` is the documented 27-ZIP demo extract. See [Architecture](ARCHITECTURE.md#deployment).
