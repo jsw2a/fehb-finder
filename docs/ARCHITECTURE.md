@@ -8,18 +8,26 @@ flowchart TB
     direction LR
     S["sources.json<br/>URL + SHA-256 for every input"] --> B
     I["OPM spreadsheets 2024–2027<br/>Census ZIP–county file<br/>OPM plan pages · brochure list"] --> B
+    L["Older ZIP–county crosswalk<br/>production only · origin undocumented<br/>not in this repository"] -.-> B
     O["overrides.json<br/>cited corrections"] --> B
     B["build_data.py"] --> D[("data.json")]
     D --> V["validate.py"]
-    R["opm_reference.py<br/>(separate parser)"] --> V
+    R["opm_reference.py<br/>separate parser"] --> V
     D --> T["pytest · browser audit"]
   end
-  subgraph Online["Online: static hosting"]
+  subgraph Prod["Production: private repository"]
     direction LR
-    G["GitHub<br/>production branch"] --> N["Netlify<br/>publishes fehb-compare/ as-is"] --> U["Browser<br/>index.html · style.css · app.js · data.json"]
+    G["Production branch"] --> N["Netlify<br/>publishes fehb-compare/ as-is"] --> U["www.fehbfinder.com<br/>43,055 ZIP codes"]
   end
-  Offline --> G
+  subgraph Demo["Demo: this repository"]
+    direction LR
+    X["Demo data.json<br/>all plans · 27 ZIP codes"] --> P["build_pages.py<br/>manual GitHub Actions run"] --> W["jsw2a.github.io/fehb-finder"]
+  end
+  D --> G
+  D -->|"27-ZIP extract"| X
 ```
+
+Solid arrows are used by both the production site and the demo. The dashed arrow is a fallback used only in production; the demo's 27 ZIP codes give identical results without it.
 
 ## Data pipeline (`pipeline/`)
 
@@ -30,8 +38,21 @@ flowchart TB
 | Missing values | Blank deductible or HSA/HRA → $0 (as OPM's tool shows "None"). Blank out-of-pocket maximum → `null`, shown as "—". Premiums are never filled in. | `benefit_value`, `parse_amount` |
 | Labels and links | Option labels come from OPM's 2027 plan pages. Brochure links only point to official 2027 PDFs whose content was verified. | `build_plans` |
 | Corrections | `overrides.json` entries, each quoting an official brochure or page, are applied and recorded in `meta.overrides_applied`. If the OPM value an override expects has changed, the build stops. | `build_plans` |
-| Geography | For each ZIP code, the build picks a primary county (all its plans are fully available) and lists any other counties the ZIP overlaps. Plans offered only in those other counties are marked `partial` with the county names. APO/FPO military ZIPs get nationwide plans only. Obsolete county codes are remapped to their Census 2020 successors. | `build_geography` |
+| Geography | For each ZIP code, the build picks a primary county (all its plans are fully available) and lists any other counties the ZIP overlaps (see [below](#geography-production-and-demo)). Plans offered only in those other counties are marked `partial` with the county names. APO/FPO military ZIPs get nationwide plans only. Obsolete county codes are remapped to their Census 2020 successors. | `build_geography` |
 | De-duplicate | ZIP codes with identical plan lists share one `plan_sets` entry, which keeps the file small (43,055 ZIPs → 521 plan sets on the live site). | `build_geography` |
+
+### Geography: production and demo
+
+`build_geography` picks each ZIP code's primary county in this order:
+
+1. the county in the older crosswalk, if it agrees with the Census file and OPM's ZIP lists;
+2. otherwise the county from OPM's own service-area ZIP lists;
+3. otherwise the Census county with the largest land-area overlap.
+
+The Census file describes ZIP Code Tabulation Areas, which leave out most PO-box-only and other non-residential ZIP codes. About 8,750 PO-box, unique and military ZIP codes appear only in the older crosswalk. That crosswalk's original source and redistribution terms couldn't be documented, so:
+
+- **Production (www.fehbfinder.com, 43,055 ZIP codes):** the build uses it. Measured in December 2026, 34,137 ZIP results are identical without it and 8,918 depend on it. Replacing it with a documented public source is planned.
+- **This repository and the demo:** the file and anything derived from it are not included. The code that reads it is part of `build_data.py`, so the pipeline needs that input for a full rebuild. Each of the 27 demo ZIP codes was checked to give identical results when the build runs without the file.
 
 `validate.py` runs on any `data.json` before it is published. It checks structure, enrollment types, plan types, missing-value rules, brochure links, ZIP and state formats, and source checksums. With `--reference`, it also compares every premium and benefit value with `audit/reference_puf.json`. That file is produced by `audit/tools/opm_reference.py`, a parser written separately from the pipeline so the pipeline isn't graded by its own code. Only the documented overrides may differ.
 

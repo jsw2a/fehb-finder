@@ -57,7 +57,7 @@
 
 @media (max-width: 640px) {
   .demo-banner-inner { padding: 0.55rem 1rem 0.6rem; }
-  .demo-cta { margin: 0.35rem 0 0; }
+  .demo-cta { margin: 0.35rem 0 0; white-space: normal; max-width: 100%; }
   .demo-src { display: inline-block; margin: 0.35rem 0 0 0.6rem; }
   .demo-zip:nth-of-type(n+5) { display: none; }      /* phones: 4 featured buttons + the full list */
   .demo-more-list .demo-zip { display: inline-block; }

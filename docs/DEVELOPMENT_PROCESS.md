@@ -40,4 +40,4 @@ FEHB Finder was built by one person working with AI coding tools. This page desc
 
 ## What this repository is
 
-A curated public snapshot of the project. Development continues in a private production repository, which also holds the raw input files and the complete audit evidence. This snapshot is refreshed by hand after significant releases, using an explicit list of files.
+A curated public snapshot of the project. Development continues in a private production repository, which also holds the raw input files and the complete audit evidence. This snapshot is refreshed by hand after significant releases, using an explicit list of files. See the [Repository guide](REPOSITORY_GUIDE.md) for how it differs from production.

@@ -1,202 +1,106 @@
 # FEHB Finder
 
-**Compare federal employee health plans and premium changes by ZIP code.**
+Compare Federal Employees Health Benefits (FEHB) plans and premium changes by ZIP code.
 
-### ▶ Live site: **[www.fehbfinder.com](https://www.fehbfinder.com/)** (every U.S. ZIP code)
-### ▶ Interactive demo: **[jsw2a.github.io/fehb-finder](https://jsw2a.github.io/fehb-finder/)** (27 sample ZIP codes, built from this repository)
+**Live application:** [www.fehbfinder.com](https://www.fehbfinder.com/) (43,055 searchable ZIP codes)<br>
+**Interactive demo:** [jsw2a.github.io/fehb-finder](https://jsw2a.github.io/fehb-finder/) (27 sample ZIP codes, built from this repository)
 
-FEHB Finder helps people enrolled in the Federal Employees Health Benefits (FEHB) Program answer a practical Open Season question: *which plans can I get where I live, what will they cost me, and how have their premiums changed?* Enter a ZIP code to see every available plan side by side, with three years of premiums, deductibles, out-of-pocket maximums, HSA/HRA contributions and an effective annual cost.
+![FEHB Finder results for ZIP code 22201 (Arlington, VA): 35 plans with three years of premiums, year-over-year changes and benefits](docs/images/results-desktop.png)
 
-![FEHB Finder results for ZIP 22201 (Arlington, VA): 35 plans with three years of premiums, year-over-year changes and benefits](docs/images/results-desktop.png)
+## The problem
 
-> **Unofficial.** FEHB Finder is an independent project. It is not affiliated with or endorsed by the U.S. Office of Personnel Management (OPM) or any health plan. Each plan's official brochure governs benefits and coverage.
-
----
-
-## Why it exists
-
-OPM publishes FEHB premiums, benefits and service areas as separate spreadsheets for each plan year. Seeing **how a plan's premium has changed over several years**, or which plans serve a ZIP code that crosses county lines, means piecing those files together yourself. FEHB Finder joins four years of official files into one fast, searchable page, and shows where the data is uncertain instead of hiding it.
+Each Open Season, FEHB enrollees choose among dozens of plans. The U.S. Office of Personnel Management (OPM) publishes premiums, benefits and service areas as separate spreadsheets for each plan year. Seeing which plans serve a ZIP code, what they will cost, and how their premiums have changed means piecing those files together by hand. FEHB Finder joins four years of official data into one searchable page, and labels the data that is uncertain instead of hiding it.
 
 ## Features
 
-- **ZIP-code search** across 43,055 ZIP codes, including Puerto Rico, Guam, the U.S. Virgin Islands and military APO/FPO addresses
-- **Three years of premiums** with 1- and 2-year changes, for Self, Self Plus One and Self & Family, as employee cost or total premium
-- **Benefits at a glance**: deductible, out-of-pocket maximum and HSA/HRA contribution
-- **Effective annual cost** = biweekly employee premium × 26 − HSA/HRA contribution, with a clear note on what it leaves out
-- **Plan details** with the calculation spelled out and a link to the **verified 2027 brochure**
-- **Side-by-side comparison** of up to three plans
-- **Honest labels**: a *Part of ZIP* badge when a plan covers only some of a multi-county ZIP, and a *Restricted* badge for plans open only to specific groups
-- **Filters and sorting** by plan type (Traditional, HDHP, CDHP), network structure and name
-- **Responsive and keyboard-accessible**, from 1920 px desktops down to 320 px phones
+- ZIP-code search across 43,055 ZIP codes on the live site, including Puerto Rico, Guam, the U.S. Virgin Islands and military APO/FPO addresses
+- Three years of biweekly premiums with 1- and 2-year changes, for Self, Self Plus One and Self & Family
+- Deductible, out-of-pocket maximum and HSA/HRA contribution for each plan
+- Effective annual cost: biweekly employee premium × 26 − HSA/HRA contribution
+- Plan details with a link to the verified 2027 brochure, and side-by-side comparison of up to three plans
+- *Part of ZIP* and *Restricted* labels for plans that cover only part of a ZIP code or are open only to specific groups
+- Responsive, keyboard-accessible layout from 1920 px desktops to 320 px phones
 
-| Plan details | Compare up to three plans | Phone |
-|---|---|---|
-| ![Expanded plan details: benefits by year, effective-cost calculation, membership note and brochure link](docs/images/plan-details.png) | ![Side-by-side comparison of three plans](docs/images/compare-plans.png) | ![Results on a 390 px phone screen](docs/images/mobile-results.png) |
+## Verified results
 
-*Screenshots of the demonstration build, December 2026. Its app code is identical to the live site's. The live site's header still shows the project's original working title, "FEHB Premium Tracker".*
+From the production site's December 2026 accuracy audit:
 
-## Project highlights
+- **Reproducible data.** The site is built from 20 official OPM files (2024–2027), each pinned by SHA-256 checksum. The build stops if any file changes.
+- **Premiums match OPM exactly.** All 3,312 premium values for 2024–2027 matched OPM's published files.
+- **Benefit errors found and corrected.** 39 of 1,062 values for 2027 (3.7 %) were wrong, mostly last year's values that had never been updated. Each correction is listed with its official source.
+- **Errors in the official data, resolved with citations.** In 13 values, OPM's spreadsheet conflicts with the plan's brochure. The site uses the brochure and quotes it. The build stops if OPM later changes those values.
+- **Independent verification.** Every premium and benefit value is compared with a separately written parser of the OPM files. 37,565 automated browser assertions recompute the numbers on the page from that reference (0 failures). All 53 official 2027 brochures were verified by content, and all 22 automated pipeline test cases pass, including a full rebuild that must match the published data.
+- **Geography corrected.** 1,565 ZIP codes that previously could not be searched were added, and 325 military ZIP codes no longer show local HMOs. 665 ZIP codes that span counties are labeled rather than guessed.
 
-Production figures from the project's December 2026 accuracy audit and release checks. What runs in this repository is listed under [What's in this repository](#whats-in-this-repository).
-
-| | |
-|---|---|
-| Official source files, each pinned by SHA-256 checksum | **20** OPM Public Use Files (2024–2027) |
-| 2027 enrollment codes, all premiums matched to OPM to the cent | **354** codes, **708** premium values |
-| Benefit values corrected during the audit | **39** of 1,062 (3.7 %), across 6 carriers |
-| Conflicts found between OPM's spreadsheet and the official plan brochure | **13** values, resolved from the brochure and cited |
-| Official 2027 brochures verified by content, not just by link | **53** of 53 |
-| Automated browser checks of every rendered number | **37,565** checks, 0 failures |
-| Layout and accessibility checks at 9 screen sizes | **449** checks, 0 failures |
-| Pipeline test cases | **22**, all passing |
+Details: [Data sources and validation](docs/DATA_AND_VALIDATION.md) · [Corrected values and sources](audit/evidence_value_corrections.md)
 
 ## How it works
 
+| | |
+|---|---|
+| Data pipeline | Python, pandas, openpyxl. Builds one `data.json` from checksummed official files, applies cited corrections and validates the result. |
+| Web app | HTML, CSS and vanilla JavaScript. No framework and no server: filtering and calculations run in the browser. |
+| Verification | pytest test cases; an independent Python parser; Playwright browser assertions in Chromium |
+| Hosting | Production on Netlify. Demo on GitHub Pages, deployed by a GitHub Actions workflow that runs only when started by hand. |
+
 ```mermaid
 flowchart LR
-  subgraph Sources["Official sources (checksummed)"]
-    PUF["OPM FEHB Public Use Files<br/>rates · plan key · benefits · service area<br/>2024–2027"]
-    PAGES["OPM 2027 plan pages<br/>and brochures"]
-    CENSUS["Census 2020<br/>ZIP–county file"]
-  end
-  OV["overrides.json<br/>cited corrections"]
-  BUILD["pipeline/build_data.py<br/>Python · pandas"]
-  VAL["pipeline/validate.py<br/>+ independent parser"]
-  DATA[("data.json")]
-  APP["Static web app<br/>HTML · CSS · vanilla JS"]
-  NET["Netlify<br/>www.fehbfinder.com"]
-  PUF --> BUILD
-  PAGES --> BUILD
-  CENSUS --> BUILD
-  OV --> BUILD
-  BUILD --> DATA --> VAL
-  DATA --> APP --> NET
+  OPM["OPM FEHB files 2024–2027<br/>plan pages · brochures"] --> B
+  CEN["Census 2020<br/>ZIP–county file"] --> B
+  LEG["Older ZIP–county crosswalk<br/>production only · origin undocumented<br/>not in this repository"] -.-> B
+  OV["overrides.json<br/>cited corrections"] --> B
+  B["build_data.py<br/>validate.py"] --> D[("data.json")]
+  D --> P["www.fehbfinder.com<br/>Netlify · 43,055 ZIP codes"]
+  D -->|"27-ZIP demo extract<br/>same results without the crosswalk"| G["GitHub Pages demo"]
 ```
 
-1. **Build.** A Python pipeline reads the official OPM spreadsheets, refuses to run if any file's checksum has changed, joins plans across years by enrollment code, and maps each ZIP code to the plans offered in its county or counties.
-2. **Correct, with citations.** Where OPM's spreadsheet disagrees with the plan's official brochure, the brochure wins, and each correction in `pipeline/overrides.json` quotes its source. If OPM later fixes its file, the build stops and asks for the correction to be removed.
-3. **Validate.** Before anything is published, a validator checks structure, missing-value rules, brochure links and source checksums, and compares every premium and benefit value with a **separately written parser** of the same OPM files.
-4. **Serve.** The website is plain HTML, CSS and JavaScript with no framework and no server. It loads one JSON file and does all filtering and calculation in the browser.
+The dashed line is a fallback that only the production site uses, for about 8,900 ZIP codes (mostly PO-box and other non-residential ZIP codes) that the Census file does not cover. The demo does not depend on it. See [Architecture](docs/ARCHITECTURE.md).
 
-More detail: [Architecture](docs/ARCHITECTURE.md) · [Data sources and validation](docs/DATA_AND_VALIDATION.md)
+## Screenshots
 
-## Data accuracy work
-
-The site's first version was built in early 2026. In December 2026 the project went through a systematic accuracy audit against official OPM sources: the spreadsheets, OPM's online Plan Comparison Tool, OPM's state plan pages and all 53 plan brochures. The data pipeline was then rebuilt to be reproducible. Key findings:
-
-- **Premiums were right; some benefits were not.** All 2024–2027 premiums matched OPM. But 39 of the 2027 deductible, out-of-pocket and HSA/HRA values were wrong, mostly last year's values that had never been updated. Six wrong HSA/HRA amounts also inflated the effective annual cost by $467 to $1,500 a year. All are fixed and listed with their sources in [`audit/evidence_value_corrections.md`](audit/evidence_value_corrections.md).
-- **The official data has errors too.** For 13 values, OPM's spreadsheet (and OPM's own comparison tool, which uses it) disagrees with the plan brochure. One plan's HSA deposit is listed as a monthly amount where every other plan lists an annual one. The site uses the brochure value and cites it.
-- **Geography gaps were closed.** 325 military APO/FPO ZIP codes had been showing local New York, San Francisco or Miami HMOs. 137 Miami-Dade ZIP codes were missing four Aetna options. 1,565 real ZIP codes, including 68 in Puerto Rico, couldn't be searched.
-- **Plans with eligibility limits are now labeled.** OPM's plan pages list two nationwide plans as open only to specific groups (Foreign Service, Panama Canal area), but the site didn't flag them, and OPM's comparison tool doesn't either. They now carry a *Restricted* badge with the brochure's eligibility text.
-- **The browser calculations were already correct.** The browser audit found no calculation errors in the app, plus one small interface bug, which was fixed.
-
-## Testing and quality checks
-
-These are three different kinds of evidence:
-
-| Kind | What it is | Where |
+| Plan details | Comparing three plans | Phone |
 |---|---|---|
-| **Test cases** | 22 pytest tests of the pipeline: parsing rules, missing-value rules, a full rebuild that must match the published data exactly, known corrections, military ZIPs, a check against saved OPM tool results, and safety tests proving the build stops on a changed source file | [`pipeline/tests/`](pipeline/tests/) |
-| **Validation assertions** | Rules every `data.json` must pass before publishing, plus a value-by-value comparison with an independently written parser of the OPM files | [`pipeline/validate.py`](pipeline/validate.py), [`audit/tools/opm_reference.py`](audit/tools/opm_reference.py) |
-| **Browser checks** | Playwright scripts drive the real site in Chromium. They read every rendered number and recompute it from the independent reference, not from the app's own data. Layout, keyboard-access and contrast checks run at 9 screen sizes. | [`audit/tools/browser_audit.js`](audit/tools/browser_audit.js), [`audit/tools/ui_final_check.js`](audit/tools/ui_final_check.js) |
+| ![Expanded plan details: benefits by year, effective-cost calculation and brochure link](docs/images/plan-details.png) | ![Side-by-side comparison of three plans](docs/images/compare-plans.png) | ![Results on a 390 px phone screen](docs/images/mobile-results.png) |
 
-**Responsive design and accessibility.** A December 2026 review covered 9 screen sizes from 1920 px to 320 px, including short screens, a landscape phone and 200 % zoom. It fixed seven issues: unequal comparison columns, a comparison window taller than short screens, plan details cut off on phones, sorting and plan details unreachable by keyboard, text below 4.5:1 contrast, hidden panels holding keyboard focus, and table styles leaking into nested tables.
+*From the demo build, December 2026. The app code is the same as the live site's.*
 
-**Continuous deployment.** Every merge to the production branch is published automatically by Netlify. There is no build step on the server: the reviewed and validated files are exactly what goes live. The public demo is deployed to GitHub Pages only when its workflow is run by hand.
+## How this was built
 
-## What's in this repository
+FEHB Finder was built through human-directed, AI-assisted development.
 
-This is a curated public snapshot. Production development happens in a private repository, which also holds the raw input files and the full audit evidence.
+- **Project owner (jsw2a):** identified the problem, defined the requirements, directed development and set priorities, questioned the data's accuracy, required independent validation against official sources, reviewed usability and approved deployments.
+- **AI assistance:** AI tools, mainly Anthropic's Claude Code, did much of the coding, research, data analysis, testing and documentation, under that direction and review.
 
-| | Live site and production repository | This repository |
-|---|---|---|
-| Web app (`fehb-compare/`) | Deployed | **Identical source** |
-| `data.json` | 43,055 ZIP codes | **Demo extract:** every plan record (2024–2027), with geography for 27 sample ZIP codes |
-| Data pipeline (`pipeline/`) | Full rebuild | **Full source code.** A rebuild needs inputs not included here (see [NOTICE](NOTICE.md)). |
-| Hosting | Netlify, from the private repository | **GitHub Pages demo**, built by `demo/build_pages.py`. It adds a demo notice, sample ZIP buttons and the FEHB Finder name; the app code is unchanged. |
-| Pipeline tests (test cases) | 22 passed | **9 passed, 13 skipped on purpose**, each with a stated reason (they need the full inputs) |
-| Browser calculation audit (assertions) | 37,565 checks, 0 failures | Against the GitHub Pages demo build: 36,608 checks, 0 failures (Dec 2026) |
-| Layout and accessibility checks (assertions) | 449 checks, 0 failures | Against the GitHub Pages demo build: 449 checks, 0 failures (Dec 2026) |
-| Demo-feature checks (assertions) | Not applicable | 30 checks of the notice, links, sample ZIP buttons and branding, desktop and phone: 0 failures |
+The safeguards came out of that collaboration: pinned sources, an independent parser, cited corrections, and browser tests that check what users actually see. See [Development process](docs/DEVELOPMENT_PROCESS.md).
 
-```
-fehb-compare/     the website: index.html, style.css, app.js, data.json (demo extract)
-pipeline/         build_data.py, validate.py, sources.json (official URLs + checksums),
-                  overrides.json (cited corrections), inputs/ (OPM 2027 plan pages, brochure list), tests/
-audit/            independent reference parser and its output, browser and UI check scripts,
-                  evidence for the corrected values
-demo/             check_demo.py (production validator on the demo data), build_pages.py + pages/
-                  (GitHub Pages demo), check_pages.js (demo-feature checks)
-.github/workflows pages.yml: deploys the demo to GitHub Pages, only when run by hand
-docs/             architecture, data and validation, development process, screenshots
-```
+## Run the demo locally
 
-## Explore the code
-
-Requires Python 3.9+. The browser checks also need Node.js 18+.
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the website locally with the demo data, then open http://localhost:8000/#22201 (other demo ZIP codes include 20001, 10001, 60601, 98101, 96813 and 08087):
+Requires Python 3.9 or later.
 
 ```bash
 python -m http.server 8000 --directory fehb-compare
 ```
 
-Check the demo data with the production validator and the independent reference:
+Then open http://localhost:8000/#22201. To run the tests and validation, or to build the GitHub Pages version, see the [Repository guide](docs/REPOSITORY_GUIDE.md).
 
-```bash
-python demo/check_demo.py
-```
+## Documentation
 
-Run the pipeline tests:
+- [Architecture](docs/ARCHITECTURE.md): data pipeline, `data.json` format, web app, deployment
+- [Data sources and validation](docs/DATA_AND_VALIDATION.md): sources, validation layers, audit findings, testing
+- [Development process](docs/DEVELOPMENT_PROCESS.md): roles, timeline, working practices
+- [Repository guide](docs/REPOSITORY_GUIDE.md): what is included, how it differs from production, how to run the checks
+- [audit/](audit/README.md): the independent verification tools
 
-```bash
-python -m pytest pipeline/tests -q
-```
+## Limitations
 
-Build the GitHub Pages version (demo notice and sample ZIP buttons) and serve it at the same sub-path GitHub uses, then open http://localhost:8001/fehb-finder/:
+- This repository is a curated snapshot. Its `data.json` covers every plan record but only 27 sample ZIP codes. The full dataset can't be rebuilt from this repository alone, because some inputs are not included (see [NOTICE](NOTICE.md)).
+- Effective annual cost leaves out deductibles, copays and coinsurance.
+- In ZIP codes that span counties, some plans depend on the street address. They are labeled *Part of ZIP*.
+- Geography was checked against OPM's Plan Comparison Tool for a sample of 274 ZIP codes, not all 43,055.
+- Replacing the production crosswalk of undocumented origin with a documented public source is planned.
 
-```bash
-python demo/build_pages.py --out _site/fehb-finder
-```
+## Disclaimer and license
 
-```bash
-python -m http.server 8001 --directory _site
-```
+FEHB Finder is an independent, unofficial project. It is not affiliated with or endorsed by OPM or any health plan, and it is not insurance or financial advice. Each plan's official brochure governs benefits and coverage.
 
-Optionally, run the browser calculation audit against the local site (with the server above still running):
-
-```bash
-npm install --no-save playwright && npx playwright install chromium
-```
-
-```bash
-node audit/tools/browser_audit.js http://localhost:8000/ fehb-compare/data.json browser_audit.out.json
-```
-
-Good places to start reading: `pipeline/build_data.py` (`build_geography` handles ZIP codes that span several counties), `pipeline/validate.py`, `audit/tools/opm_reference.py` (the independent parser) and `fehb-compare/app.js`.
-
-## How this was built
-
-FEHB Finder is an example of **human-directed, AI-assisted product development**.
-
-- **Project owner:** identified the problem, defined the requirements, directed development, questioned the data's accuracy, required independent validation against official sources, reviewed usability, prioritized improvements and approved deployments.
-- **AI assistance:** AI tools, mainly Anthropic's Claude Code, did much of the coding, research, data analysis, testing and documentation, working under that direction and review.
-
-The safeguards in this repository came out of that collaboration: pinned sources, a separate reference parser, cited corrections, and tests that recompute what users actually see. They exist so the results can be checked without trusting either the author or the AI. More in [docs/DEVELOPMENT_PROCESS.md](docs/DEVELOPMENT_PROCESS.md).
-
-## Known limitations
-
-- **Not official, not advice.** Always confirm with the plan brochure and the carrier before enrolling.
-- **Effective annual cost isn't total health care spending.** It leaves out deductibles, copays and coinsurance.
-- **ZIP codes aren't addresses.** In 665 ZIP codes that span counties, some plans depend on the street address. The site flags these as *Part of ZIP* rather than guessing.
-- **Geography was spot-checked, not proven.** 274 of 43,055 ZIP codes were compared with OPM's Plan Comparison Tool. Where OPM's spreadsheet and its tool disagree (4 ZIP codes), the site follows the spreadsheet.
-- **PO-box and other non-residential ZIP codes.** For about 8,900 ZIP codes the Census file doesn't cover, the live site uses an older ZIP-to-county crosswalk whose original source couldn't be documented. It isn't included here. Replacing it with a documented public source is planned.
-- **Plan years.** Data covers 2024–2027 and the site shows the latest three years. Rates are for active non-Postal employees, biweekly.
-
-## License
-
-The original source code and documentation are released under the [MIT License](LICENSE). Data from OPM and the U.S. Census Bureau, brochure excerpts and third-party names aren't covered by that license; see [NOTICE.md](NOTICE.md).
+The original source code and documentation are released under the [MIT License](LICENSE). Data from OPM and the U.S. Census Bureau, brochure excerpts and third-party names are not covered by that license; see [NOTICE](NOTICE.md).

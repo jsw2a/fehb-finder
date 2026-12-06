@@ -24,7 +24,7 @@
     hint.className = 'demo-notfound';
     hint.hidden = true;
     hint.innerHTML = 'This demonstration includes 27 sample ZIP codes (see the list above). ' +
-      'Every U.S. ZIP code is available at <a href="' + FULL_SITE + '">www.fehbfinder.com</a>.';
+      'The full site at <a href="' + FULL_SITE + '">www.fehbfinder.com</a> covers 43,055 ZIP codes.';
     error.insertAdjacentElement('afterend', hint);
     new MutationObserver(function () {
       hint.hidden = !/not found/i.test(error.textContent || '');
