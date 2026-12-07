@@ -256,6 +256,16 @@ input:focus-visible,
   margin-top: 0.5rem;
 }
 
+.landing-meta a {
+  color: var(--navy-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.landing-meta a:hover {
+  color: var(--navy);
+}
+
 /* =============================================
    RESULTS STATE
    ============================================= */
