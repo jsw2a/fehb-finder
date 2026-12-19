@@ -4,6 +4,7 @@ Independent checks used to validate FEHB Finder's data and website. The complete
 
 | File | Purpose | Runs here? |
 |---|---|---|
+| `FOLLOWUP_2026-12-19.md` | Public summary of the December 19 geography and validation follow-up | Documentation |
 | `reference_puf.json` | Output of `tools/opm_reference.py`: every premium and benefit value for 2024–2027, parsed straight from OPM's spreadsheets | Data file, used by the validator and the browser audit |
 | `evidence_value_corrections.md` | The 39 corrected 2027 values, each with its old value, new value and official source | Documentation |
 | `tools/opm_reference.py` | Independent parser of the OPM spreadsheets, written separately from `pipeline/` | Needs the OPM files listed in `pipeline/sources.json` |

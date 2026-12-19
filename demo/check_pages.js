@@ -32,6 +32,10 @@ const [base, out] = process.argv.slice(2);
     await p.waitForTimeout(600);
     ok(`${vp}: full list switches ZIP from the results page`, /08087/.test(await p.textContent('#zipBadge')));
     ok(`${vp}: "Part of ZIP" badge shown for 08087`, (await p.locator('text=Part of ZIP').count()) > 0);
+    for (const option of ['Basic', 'High']) {
+      const badge = p.locator(`#tableBody tr[data-plan-key="JR|${option}|Self"] .badge-notice`).filter({hasText: 'Part of ZIP'});
+      ok(`${vp}: JR ${option} partial in Ocean County`, await badge.count() === 1 && (await badge.getAttribute('title')).includes('Ocean County'));
+    }
     await p.goto('about:blank'); await p.goto(base + '#05601'); await p.waitForTimeout(1000);
     let err = await p.textContent('#zipError');
     let hintShown = await p.$eval('.demo-notfound', e => !e.hidden);
@@ -49,4 +53,5 @@ const [base, out] = process.argv.slice(2);
   console.log(res.join('\n'));
   console.log(res.filter(r => r.startsWith('FAIL')).length + ' failed of ' + res.length);
   await b.close();
-})();
+  if (res.some(r => r.startsWith('FAIL'))) process.exitCode = 1;
+})().catch(e => { console.error(e); process.exit(1); });

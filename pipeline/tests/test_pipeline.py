@@ -19,7 +19,7 @@ import build_data  # noqa: E402
 import validate  # noqa: E402
 
 REFERENCE = os.path.join(ROOT, 'audit', 'reference_puf.json')
-SNAPSHOTS = os.path.join(ROOT, 'audit', 'opm_tool_snapshots')
+
 
 
 # ------------------------------------------------------------------ unit tests
@@ -61,7 +61,7 @@ def built(tmp_path_factory):
 def test_build_passes_validation_and_matches_independent_reference(built):
     data, _ = built
     ref = json.load(open(REFERENCE))
-    assert validate.validate(data, ref) == []
+    assert validate.demo_errors(data, ref) == []
 
 
 def test_committed_data_json_is_current_build(built):
@@ -73,13 +73,18 @@ def test_committed_data_json_is_current_build(built):
     assert committed == data
 
 
-def test_plan_counts(built):
-    data, _ = built
+@pytest.fixture
+def committed():
+    return json.load(open(os.path.join(ROOT, 'fehb-compare', 'data.json')))
+
+
+def test_plan_counts(committed):
+    data = committed
     assert data['meta']['plan_counts'] == {'2024': 468, '2025': 438, '2026': 396, '2027': 354}
 
 
-def test_known_corrections(built):
-    data, _ = built
+def test_known_corrections(committed):
+    data = committed
     p = {x['enrollment_code']: x for x in data['plans']}
     # Values the October 2026 site had wrong (confirmed by OPM PUF, OPM tool and brochure)
     assert p['NM1']['oopm_2027'] == 3500 and p['NM2']['oopm_2027'] == 7000
@@ -101,23 +106,23 @@ def test_known_corrections(built):
     assert p['YJ4']['option'] == 'Standard'
 
 
-def test_unchanged_premiums_are_genuine(built):
-    data, _ = built
+def test_unchanged_premiums_are_genuine(committed):
+    data = committed
     same = sorted(p['enrollment_code'] for p in data['plans']
                   if p['emp_2026'] is not None and p['emp_2027'] == p['emp_2026'])
     assert same == ['254', '255', '256', '314', '315', '316', '341', '342', '343',
                     'B41', 'B42', 'B43', 'B44', 'B45', 'B46']
 
 
-def test_restricted_plans_are_labelled(built):
-    data, _ = built
+def test_restricted_plans_are_labelled(committed):
+    data = committed
     for p in data['plans']:
         if p['plan_code'] in ('40', '43') and p['emp_2027'] is not None:
             assert p['eligibility_restricted'] is True and p['eligibility_note']
 
 
-def test_every_2027_plan_links_to_a_verified_2027_brochure(built):
-    data, _ = built
+def test_every_2027_plan_links_to_a_verified_2027_brochure(committed):
+    data = committed
     for p in data['plans']:
         if p['emp_2027'] is not None:
             assert p['brochure_status'] == 'verified'
@@ -134,48 +139,29 @@ def shown(data, z, partial=False):
     return out
 
 
-def test_military_zips_show_nationwide_plans_only(built):
-    data, _ = built
-    nationwide = shown(data, '09011')
-    assert data['zip_state']['09011'] == 'AE'
-    assert data['zip_state']['96202'] == 'AP'
-    assert shown(data, '96202') == nationwide
-    assert {pc for pc, _ in nationwide} <= {'10', '11', '13', '25', '31', '34', '40', '42', '43', '44', '45', '47'}
+def test_demo_zip_fixes(committed):
+    assert '00680' in committed['zip_index']
+    assert ('F5', 'CDHP') in shown(committed, '33101')
+    entries = {tuple(e[:2]): e[2:] for e in committed['plan_sets'][committed['zip_index']['08087']]}
+    assert entries[('JR', 'Basic')] == ['partial', 'Ocean County']
+    assert entries[('JR', 'High')] == ['partial', 'Ocean County']
 
 
-def test_zip_fixes(built):
-    data, _ = built
-    assert '00680' in data['zip_index']                      # Mayaguez PR was not searchable
-    assert any(pc == 'F5' for pc, _ in shown(data, '33101'))  # Miami-Dade county code fixed
-    assert any(pc == 'JS' for pc, _ in shown(data, '47614'))  # Indiana statewide Aetna
+def test_candidate_counties_uses_all_official_positive_land_and_opm():
+    parts = {'51015': (100, 0), '51125': (1, 0), '51199': (0, 20)}
+    assert build_data.candidate_counties(parts, set()) == ({'51015', '51125'}, '51015')
+    assert build_data.candidate_counties(parts, {'51127'})[0] == {'51015', '51125', '51127'}
+    assert build_data.candidate_counties({'51199': (0, 20)}, set())[0] == {'51199'}
 
 
-def test_against_opm_tool_snapshots(built):
-    """Every plan OPM's comparison tool lists for a ZIP must be shown (in full or as partial),
-    except documented limitations; every plan shown in full must be in the tool, except where
-    OPM's own service-area ZIP lists include it (documented source conflict)."""
-    data, _ = built
-    by_pair = {}
-    for p in data['plans']:
-        if p['emp_2027'] is not None:
-            by_pair.setdefault((p['plan_code'], p['option']), set()).add(p['enrollment_code'])
-    known_missing_zips = {'05601'}                       # PO Box ZIP in no source file
-    known_conflicts = {'92331', '93558', '93619', '98605'}  # OPM ZIP list vs OPM tool
-    fn, fp = [], []
-    for f in sorted(os.listdir(SNAPSHOTS)):
-        snap = json.load(open(os.path.join(SNAPSHOTS, f)))
-        z = snap['zip']
-        tool = {e['enrollment_code'] for pl in snap['plans'] for e in pl['enrollments'].values()}
-        local = {pl['plan_code'] for pl in snap['plans']} - {'10', '11', '13', '25', '31', '34', '40', '42',
-                                                              '43', '44', '45', '47'}
-        if not tool or not local or z in known_missing_zips:
-            continue  # tool did not locate the ZIP
-        full = set().union(*(by_pair[k] for k in shown(data, z)))
-        anyv = set().union(*(by_pair[k] for k in shown(data, z, partial=True)))
-        fn += [(z, c) for c in tool - anyv]
-        if z not in known_conflicts:
-            fp += [(z, c) for c in full - tool]
-    assert fn == [] and fp == []
+def test_availability_intersects_counties_and_keeps_explicit_zip_matches():
+    both = ('AA', 'Basic'); only_a = ('BB', 'High'); only_b = ('CC', 'Standard')
+    direct = ('DD', 'High'); nationwide = ('EE', 'High')
+    availability = {'a': {both, only_a}, 'b': {both, only_b}}
+    entries = build_data.classify_availability({'a', 'b'}, {nationwide}, {direct},
+                                              availability.__getitem__, {'a': 'County A', 'b': 'County B'})
+    assert {tuple(e) for e in entries} == {both, direct, nationwide,
+        (*only_a, 'partial', 'County A'), (*only_b, 'partial', 'County B')}
 
 
 # ------------------------------------------------------------------ safety
@@ -183,7 +169,7 @@ def test_checksum_mismatch_stops_the_build(tmp_path, monkeypatch):
     pipe = tmp_path / 'pipeline'
     shutil.copytree(os.path.join(ROOT, 'pipeline'), pipe, ignore=shutil.ignore_patterns('tests', '__pycache__'))
     man = json.load(open(pipe / 'sources.json'))
-    man['opm_fehb_puf'][0]['sha256'] = '0' * 64
+    next(e for e in man['pipeline_inputs'] if e['kind'] == 'overrides')['sha256'] = '0' * 64
     json.dump(man, open(pipe / 'sources.json', 'w'))
     monkeypatch.setattr(build_data, 'PIPE', str(pipe))
     with pytest.raises(build_data.BuildError, match='checksum mismatch'):
@@ -196,16 +182,64 @@ def test_override_refuses_to_apply_if_source_changed(tmp_path, monkeypatch):
     ov = json.load(open(pipe / 'overrides.json'))
     ov['benefits'][0]['puf_value'] = 1234
     json.dump(ov, open(pipe / 'overrides.json', 'w'))
+    man = json.load(open(pipe / 'sources.json'))
+    next(e for e in man['pipeline_inputs'] if e['kind'] == 'overrides')['sha256'] = build_data.sha256(pipe / 'overrides.json')
+    json.dump(man, open(pipe / 'sources.json', 'w'))
     monkeypatch.setattr(build_data, 'PIPE', str(pipe))
     with pytest.raises(build_data.BuildError, match='expects PUF value'):
         build_data.build([2024, 2025, 2026, 2027], 2027, str(tmp_path / 'out.json'))
 
 
-def test_validator_catches_production_errors():
-    """The validator must flag the known errors in the October 2026 production data."""
-    prod = json.load(open(os.path.join(ROOT, 'audit', 'baseline', 'data.production-2026-10-25.json')))
-    errs = validate.validate(prod, json.load(open(REFERENCE)))
-    assert any('NM1 2027 oopm' in e for e in errs)
-    assert any('YJ1 2027 ded' in e for e in errs)
-    assert any('9K4 2027 hsa' in e for e in errs)
-    assert any('YJ6 2025' in e for e in errs)
+def test_committed_demo_passes_all_checks(committed):
+    assert validate.verify_bundled_inputs(committed) == []
+    assert validate.demo_errors(committed, json.load(open(REFERENCE))) == []
+    assert len(committed['plans']) == 486
+    assert len(committed['zip_index']) == 27
+
+
+def test_forged_override_rejected(committed):
+    p = next(p for p in committed['plans'] if p['enrollment_code'] == '104')
+    old = p['ded_2027']; p['ded_2027'] = old + 1
+    committed['meta']['overrides_applied'].append({'type': 'benefit', 'enrollment_code': '104',
+        'field': 'ded_2027', 'from': old, 'to': old+1, 'source': 'forged'})
+    errors = validate.demo_errors(committed, json.load(open(REFERENCE)))
+    assert any('benefit override metadata' in e and '104' in e for e in errors)
+    assert any('104 2027 ded' in e for e in errors)
+
+
+def test_both_sides_of_approved_override_are_checked(committed):
+    ref = json.load(open(REFERENCE))
+    p = next(p for p in committed['plans'] if p['enrollment_code'] == 'A84')
+    p['oopm_2027'] = 6500
+    ref['2027']['A84']['oopm'] = 7100
+    errors = validate.demo_errors(committed, ref)
+    assert any('A84' in e and 'approved override value' in e for e in errors)
+    assert any('expects PUF' in e and 'A84' in e for e in errors)
+
+
+def test_missing_provenance_rejected(committed):
+    committed['meta']['pipeline_inputs'].pop('brochures')
+    assert any('meta.pipeline_inputs' in e for e in validate.demo_errors(committed))
+
+
+def test_extra_zip_rejected(committed):
+    committed['zip_index']['99999'] = 0
+    committed['zip_state']['99999'] = 'AK'
+    assert any('27 demo ZIP codes' in e for e in validate.demo_errors(committed))
+
+
+def test_bundled_input_tampering_rejected(committed, tmp_path, monkeypatch):
+    pipe = tmp_path / 'pipeline'
+    shutil.copytree(os.path.join(ROOT, 'pipeline'), pipe, ignore=shutil.ignore_patterns('tests', '__pycache__'))
+    with open(pipe / 'overrides.json', 'a') as f:
+        f.write('\n')
+    monkeypatch.setattr(validate, 'PIPE', str(pipe))
+    assert 'checksum mismatch: pipeline/overrides.json' in validate.verify_bundled_inputs(committed)
+
+
+def test_manifest_rejects_undocumented_geography():
+    from provenance import catalog
+    manifest = json.load(open(os.path.join(ROOT, 'pipeline', 'sources.json')))
+    manifest['geography'].append({'kind': 'legacy_zip_county'})
+    _, errors = catalog(manifest, [2024, 2025, 2026, 2027], 2027)
+    assert 'unexpected public source entry geo legacy_zip_county' in errors

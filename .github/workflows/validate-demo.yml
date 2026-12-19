@@ -1,0 +1,43 @@
+# Read-only checks of the curated public demo. Never deploys.
+name: Validate public FEHB demo
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python demo/check_demo.py
+      - run: python -m pytest pipeline/tests -q -rs
+      - run: python demo/build_pages.py --out _site/fehb-finder
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Build and test the local demo (no deployment)
+        run: |
+          python demo/check_demo.py
+          python demo/build_pages.py --out _site/fehb-finder
+          mkdir -p audit-output
+          python -m http.server 8001 --bind 127.0.0.1 --directory _site >audit-output/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 20); do curl -fsS http://localhost:8001/fehb-finder/ >/dev/null && break; sleep 1; done
+          node audit/tools/browser_audit.js http://localhost:8001/fehb-finder/ fehb-compare/data.json audit-output/browser_audit.json
+          node demo/check_pages.js http://localhost:8001/fehb-finder/ audit-output

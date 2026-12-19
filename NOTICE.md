@@ -25,7 +25,7 @@ The production data pipeline also uses:
 - **The Census relationship file.** Not stored here. The URL and checksum are in `pipeline/sources.json`.
 - **An older ZIP-to-county crosswalk** used for PO-box and other ZIP codes the Census file doesn't cover. Its original source and redistribution terms couldn't be documented, so neither the file nor any mapping that depends on it is included in this repository. Every demo ZIP code was checked to give identical results without it.
 
-Because of the last item, `pipeline/build_data.py` can't rebuild the full dataset from this repository alone.
+The public builder deliberately uses only official OPM and Census sources and produces the fixed 27-ZIP demo after the documented public files are downloaded and checksum-verified. The full production dataset cannot be rebuilt from this repository. The private crosswalk, related production-only exceptions and raw audit snapshots are not included.
 
 ## Disclaimer
 

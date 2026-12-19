@@ -23,16 +23,18 @@ Each Open Season, FEHB enrollees choose among dozens of plans. The U.S. Office o
 
 ## Verified results
 
-From the production site's December 2026 accuracy audit:
+From the production site's December 6, 2026 accuracy audit and December 19 follow-up:
 
-- **Reproducible data.** The site is built from 20 official OPM files (2024–2027), each pinned by SHA-256 checksum. The build stops if any file changes.
+- **Reproducible data.** The site is built from 20 official OPM files (2024–2027), each pinned by SHA-256 checksum. The build stops if any pinned file changes or is missing.
 - **Premiums match OPM exactly.** All 3,312 premium values for 2024–2027 matched OPM's published files.
 - **Benefit errors found and corrected.** 39 of 1,062 values for 2027 (3.7 %) were wrong, mostly last year's values that had never been updated. Each correction is listed with its official source.
 - **Errors in the official data, resolved with citations.** In 13 values, OPM's spreadsheet conflicts with the plan's brochure. The site uses the brochure and quotes it. The build stops if OPM later changes those values.
-- **Independent verification.** Every premium and benefit value is compared with a separately written parser of the OPM files. 37,565 automated browser assertions recompute the numbers on the page from that reference (0 failures). All 53 official 2027 brochures were verified by content, and all 22 automated pipeline test cases pass, including a full rebuild that must match the published data.
-- **Geography corrected.** 1,565 ZIP codes that previously could not be searched were added, and 325 military ZIP codes no longer show local HMOs. 665 ZIP codes that span counties are labeled rather than guessed.
+- **Independent verification.** Every premium and benefit value is compared with a separately written parser of the OPM files. 37,565 automated browser assertions recompute the numbers on the page from that reference (0 failures). All 53 official 2027 brochures were verified by content, and the original 22 automated test cases passed. The December 19 production validation also passed, including a full rebuild comparison.
+- **Geography corrected.** 1,565 ZIP codes that previously could not be searched were added, and 325 military ZIP codes no longer show local HMOs. The December 19 follow-up corrected 2,844 previously unqualified ZIP/plan-option entries across 855 ZIP codes and removed 41 unsupported partial options. In total, 1,362 ZIP codes now show at least one *Part of ZIP* option.
 
-Details: [Data sources and validation](docs/DATA_AND_VALIDATION.md) · [Corrected values and sources](audit/evidence_value_corrections.md)
+The public demo was refreshed on December 19; all 27 ZIP results match the live site using only OPM and Census inputs.
+
+Details: [December 19 follow-up](audit/FOLLOWUP_2026-12-19.md) · [Data sources and validation](docs/DATA_AND_VALIDATION.md) · [Corrected values and sources](audit/evidence_value_corrections.md)
 
 ## How it works
 
@@ -41,7 +43,7 @@ Details: [Data sources and validation](docs/DATA_AND_VALIDATION.md) · [Correcte
 | Data pipeline | Python, pandas, openpyxl. Builds one `data.json` from checksummed official files, applies cited corrections and validates the result. |
 | Web app | HTML, CSS and vanilla JavaScript. No framework and no server: filtering and calculations run in the browser. |
 | Verification | pytest test cases; an independent Python parser; Playwright browser assertions in Chromium |
-| Hosting | Netlify, for the live application. A manual-only GitHub Pages workflow for the demo is included but not activated. |
+| Hosting | Netlify, for the live application. A manual-only GitHub Pages workflow for the demo is included but not activated; a separate read-only workflow validates the demo. |
 
 ```mermaid
 flowchart LR
@@ -54,7 +56,7 @@ flowchart LR
   D -->|"27-ZIP demo extract<br/>same results without the crosswalk"| G["Local demo<br/>Pages workflow prepared, not active"]
 ```
 
-The dashed line is a fallback that only the production site uses, for about 8,900 ZIP codes (mostly PO-box and other non-residential ZIP codes) that the Census file does not cover. The demo does not depend on it. See [Architecture](docs/ARCHITECTURE.md).
+The dashed line is a fallback that only the production site uses, when official sources cannot place a ZIP code (8,404 county fallbacks and 21 state-only cases identified by the December 19 audit). The demo does not depend on it. See [Architecture](docs/ARCHITECTURE.md).
 
 ## Screenshots
 
@@ -93,7 +95,7 @@ Then open http://localhost:8000/#22201. To run the tests and validation, or to b
 
 ## Limitations
 
-- This repository is a curated snapshot. Its `data.json` covers every plan record but only 27 sample ZIP codes. The full dataset can't be rebuilt from this repository alone, because some inputs are not included (see [NOTICE](NOTICE.md)).
+- This repository is a curated snapshot. Its `data.json` covers every plan record but only 27 sample ZIP codes. The demo can be rebuilt after downloading and verifying the documented public inputs. The full production dataset cannot be rebuilt from this repository (see [NOTICE](NOTICE.md)).
 - Effective annual cost leaves out deductibles, copays and coinsurance.
 - In ZIP codes that span counties, some plans depend on the street address. They are labeled *Part of ZIP*.
 - Geography was checked against OPM's Plan Comparison Tool for a sample of 274 ZIP codes, not all 43,055.

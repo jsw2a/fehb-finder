@@ -25,3 +25,9 @@ package-lock.json
 # Local GitHub Pages builds
 _site/
 _site-shots/
+
+# Downloaded official inputs and private geography: never commit
+/opm-data/
+/geo-data/
+/audit/opm_tool_snapshots/
+/audit/baseline/

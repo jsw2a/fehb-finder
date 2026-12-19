@@ -1,7 +1,7 @@
 {
  "_about": "Hand-maintained corrections and annotations applied on top of the official OPM files. Every entry must cite an official source. build_data.py records each applied override in data.json meta.overrides_applied.",
  "plan_name": {
-  "_why": "OPM's 2027 'Plan Code Name' for these UPMC plan codes is a product label without the carrier name ('HDHP PPO', 'Standard HMO'). The OPM 2027 plan key 'Carrier Name' and the 2027 brochure 73-890 name the carrier 'UPMC Health Plan'.",
+  "_why": "OPM's 2027 'Plan Code Name' for these UPMC plan codes is a product label without the carrier name ('HDHP PPO', 'Standard HMO'). The OPM 2027 plan key 'Carrier Name' and the 2027 brochure 73-797 name the carrier 'UPMC Health Plan'.",
   "8W": "UPMC Health Plan",
   "UW": "UPMC Health Plan"
  },

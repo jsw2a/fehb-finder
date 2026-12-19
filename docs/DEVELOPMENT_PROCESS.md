@@ -13,7 +13,7 @@ FEHB Finder was built by one person working with AI coding tools. This page desc
 - Reviewed usability and prioritized improvements, including the responsive-design and accessibility fixes
 - Approved deployments to the live site
 
-**AI assistance** (mainly Anthropic's Claude Code)
+**AI assistance** (including Anthropic's Claude Code and OpenAI tools)
 - Did much of the coding: the data pipeline, validator, web app changes, audit scripts and tests
 - Researched the official sources and analyzed discrepancies
 - Ran the tests and browser checks
@@ -28,6 +28,7 @@ FEHB Finder was built by one person working with AI coding tools. This page desc
 | Dec 2026 | Accuracy audit against official sources. Reproducible, checksummed pipeline. Cited corrections. Eligibility and partial-ZIP labels. |
 | Dec 2026 | Release review, frontend usability review and a full responsive and accessibility review |
 | Dec 2026 | Continuous deployment from GitHub to Netlify |
+| Dec 19, 2026 | Multi-county availability fix, stronger source and override validation, non-deploying public-demo checks |
 
 ## Working practices that made AI assistance trustworthy
 
