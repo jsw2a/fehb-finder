@@ -1,4 +1,4 @@
-"""Validate the demo data.json in this repository with the production validator.
+"""Validate the demo data.json in this repository with the public demo validator.
 
     python demo/check_demo.py
 
@@ -19,8 +19,8 @@ import validate  # noqa: E402
 data = json.load(open(os.path.join(ROOT, 'fehb-compare', 'data.json')))
 ref = json.load(open(os.path.join(ROOT, 'audit', 'reference_puf.json')))
 errors = validate.validate(data, ref)
-coverage = [e for e in errors if 'never available in any ZIP' in e]
-real = [e for e in errors if e not in coverage]
+coverage = [e for e in errors if e.startswith(f"{data['meta']['availability_year']} plans never available in any ZIP: ")]
+real = validate.demo_errors(data, ref) + validate.verify_bundled_inputs(data)
 
 values = sum(5 for y in data['years'] for p in data['plans'] if p.get(f'emp_{y}') is not None)
 print(f"{len(data['plans'])} plan records, {len(data['years'])} plan years, {len(data['zip_index'])} demo ZIP codes")

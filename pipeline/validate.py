@@ -13,7 +13,10 @@ import os
 import re
 import sys
 
+from provenance import DEMO_ZIPS, OPM_KINDS, catalog, metadata, sha256, verify_files
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PIPE = os.path.join(ROOT, 'pipeline')
 ENROLL = {'Self', 'Self Plus One', 'Self & Family'}
 PLAN_TYPES = {'Traditional', 'HDHP', 'CDHP'}
 STRUCTURES = {'PPO', 'HMO', 'HMO/POS', 'EPO', 'FFS', 'POS'}
@@ -26,8 +29,8 @@ STATES = {'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI'
 def validate(data, reference=None):
     errs = []
     years = data.get('years') or []
-    if years != sorted(years) or len(years) < 2:
-        errs.append(f'years must be sorted with at least 2 entries: {years}')
+    if years != sorted(set(years)) or len(years) < 2:
+        return [f'years must be sorted with at least 2 entries: {years}']
     target = data['meta'].get('availability_year')
     if target != max(years):
         errs.append(f'meta.availability_year {target} != latest year {max(years)}')
@@ -97,7 +100,7 @@ def validate(data, reference=None):
     for i, s in enumerate(data['plan_sets']):
         seen = set()
         for e in s:
-            if len(e) not in (2, 4) or (len(e) == 4 and e[2] != 'partial'):
+            if len(e) not in (2, 4) or (len(e) == 4 and (e[2] != 'partial' or not isinstance(e[3], str) or not e[3].strip())):
                 errs.append(f'plan_set {i}: malformed entry {e}')
                 continue
             key = (e[0], e[1])
@@ -120,7 +123,7 @@ def validate(data, reference=None):
     for z, i in data['zip_index'].items():
         if not re.fullmatch(r'\d{5}', z):
             errs.append(f'bad ZIP {z!r}')
-        if not (0 <= i < n_sets):
+        if type(i) is not int or not (0 <= i < n_sets):
             errs.append(f'ZIP {z}: plan set {i} out of range')
         st = data['zip_state'].get(z)
         if st not in STATES:
@@ -128,32 +131,95 @@ def validate(data, reference=None):
     if set(data['zip_state']) - set(data['zip_index']):
         errs.append('zip_state has ZIPs that are not searchable')
 
-    # provenance
-    meta = data['meta']
-    man = json.load(open(os.path.join(ROOT, 'pipeline', 'sources.json')))
-    want = {(s['year'], s['kind']): s['sha256'] for s in man['opm_fehb_puf']}
-    sf = meta.get('source_files', {})
-    sf = sf.get('years', sf)  # the Oct 2026 production file nests years one level down
-    for y, kinds in sf.items():
-        for k, s in kinds.items():
-            k = {'geography': 'service_area'}.get(k, k)  # older key name
-            if want.get((int(y), k)) != s.get('sha256'):
-                errs.append(f'meta.source_files {y} {k}: checksum does not match pipeline/sources.json')
-    for y in years:
-        for k in ('rates', 'plan_key', 'benefits'):
-            if k not in sf.get(str(y), {}):
-                errs.append(f'meta.source_files lacks {y} {k}')
+    # The only expected coverage gap is outside this fixed, curated demo.
+    demo = data['meta'].get('demo', {})
+    if demo.get('zips') != list(DEMO_ZIPS) or set(data['zip_index']) != set(DEMO_ZIPS):
+        errs.append('expected exactly the documented 27 demo ZIP codes')
+    if set(data['zip_state']) != set(DEMO_ZIPS):
+        errs.append('demo ZIP state coverage does not match the documented ZIPs')
+    if set(data['zip_index'].values()) != set(range(n_sets)):
+        errs.append('demo contains unused plan sets')
 
-    if reference:
-        errs += compare_reference(data, reference)
+    # Provenance is checked against the repository manifest, not self-reported metadata.
+    meta = data['meta']
+    man = json.load(open(os.path.join(PIPE, 'sources.json')))
+    files, problems = catalog(man, years, target)
+    errs += problems
+    want = {(s['year'], s['kind']): s for s in man['opm_fehb_puf']}
+    sf = meta.get('source_files', {})
+    sf = sf.get('years', sf)  # the archived October 2026 data nests years one level down
+    for y in years:
+        for k in OPM_KINDS:
+            s = want.get((y, k))
+            expected = {kk: s[kk] for kk in ('path', 'url', 'date_in_filename', 'accessed', 'sha256')} if s else None
+            if sf.get(str(y), {}).get(k) != expected or expected is None:
+                errs.append(f'meta.source_files {y} {k}: missing or does not match pipeline/sources.json')
+    if meta.get('geography_sources') != metadata(files['geo']):
+        errs.append('meta.geography_sources does not match pipeline/sources.json')
+    if meta.get('pipeline_inputs') != metadata(files['inputs']):
+        errs.append('meta.pipeline_inputs does not match pipeline/sources.json')
+
+    approved, problems = approved_benefits(years)
+    errs += problems
+    expected_metadata = {k: {'type': 'benefit', 'enrollment_code': k[0], 'field': k[1],
+                             'from': o['puf_value'], 'to': o['value'], 'source': o['source']}
+                         for k, o in approved.items()}
+    recorded = {}
+    for o in meta.get('overrides_applied', []):
+        if o.get('type') != 'benefit':
+            continue
+        key = (o.get('enrollment_code'), o.get('field'))
+        if key in recorded:
+            errs.append(f'duplicate recorded benefit override {key}')
+        recorded[key] = o
+    for k in expected_metadata.keys() | recorded.keys():
+        if recorded.get(k) != expected_metadata.get(k):
+            errs.append(f'benefit override metadata {k} differs from approved overrides.json')
+    for (ec, field), o in approved.items():
+        p = by_code.get(ec)
+        if p is None or p.get(field) != o['value']:
+            errs.append(f'{ec} {field}: expected approved override value {o["value"]}')
+    if reference is not None:
+        errs += compare_reference(data, reference, approved)
     return errs
 
 
-def compare_reference(data, ref):
-    """Compare with the independent audit parser. Overrides are the only allowed difference."""
+def demo_errors(data, reference=None):
+    """Only the lack of nationwide coverage is expected for this fixed demo."""
+    target = data['meta']['availability_year']
+    return [e for e in validate(data, reference)
+            if not e.startswith(f'{target} plans never available in any ZIP: ')]
+
+
+def verify_bundled_inputs(data):
+    manifest = json.load(open(os.path.join(PIPE, 'sources.json')))
+    groups, errors = catalog(manifest, data['years'], data['meta']['availability_year'])
+    return errors + verify_files(ROOT, PIPE, {'inputs': groups['inputs']})
+
+
+def approved_benefits(years):
+    """The checked-in override specification, never data.json metadata, authorizes exceptions."""
+    overrides = json.load(open(os.path.join(PIPE, 'overrides.json')))
+    approved, errs = {}, []
+    for o in overrides['benefits']:
+        if o['year'] not in years:
+            continue
+        if o['field'] not in ('ded', 'oopm', 'hsa') or not o.get('source') or not o.get('quote'):
+            errs.append(f'invalid approved benefit override: {o}')
+            continue
+        for ec in o['codes']:
+            key = (ec, f"{o['field']}_{o['year']}")
+            if key in approved:
+                errs.append(f'duplicate approved benefit override {key}')
+            approved[key] = o
+    return approved, errs
+
+
+def compare_reference(data, ref, approved=None):
+    """Compare every value, including both sides of each authorized override."""
     errs = []
-    allowed = {(o['enrollment_code'], o['field']) for o in data['meta'].get('overrides_applied', [])
-               if o['type'] == 'benefit'}
+    if approved is None:
+        approved, errs = approved_benefits(data['years'])
     by_code = {p['enrollment_code']: p for p in data['plans']}
     for y in data['years']:
         r_y = ref.get(str(y), {})
@@ -171,8 +237,11 @@ def compare_reference(data, ref):
                 mine_v, ref_v = p[f'{f}_{y}'], r.get(f)
                 if ref_v is None and f in ('ded', 'hsa'):
                     ref_v = 0.0  # documented rule: blank deductible / HSA means $0
-                if (ec, f'{f}_{y}') in allowed:
-                    continue
+                o = approved.get((ec, f'{f}_{y}'))
+                if o is not None:
+                    if ref_v != o['puf_value']:
+                        errs.append(f'{ec} {y} {f}: approved override expects PUF {o["puf_value"]}, reference is {ref_v}')
+                    ref_v = o['value']
                 if (mine_v is None) != (ref_v is None) or (mine_v is not None and abs(mine_v - ref_v) > 0.005):
                     errs.append(f'{ec} {y} {f}: {mine_v} vs reference {ref_v}')
     return errs
@@ -182,10 +251,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('data', nargs='?', default=os.path.join(ROOT, 'fehb-compare', 'data.json'))
     ap.add_argument('--reference')
+    ap.add_argument('--verify-sources', action='store_true',
+                    help='verify every committed input and require the pinned independent reference')
     a = ap.parse_args()
     data = json.load(open(a.data))
     ref = json.load(open(a.reference)) if a.reference else None
-    errs = validate(data, ref)
+    errs = demo_errors(data, ref) + verify_bundled_inputs(data)
+    if a.verify_sources:
+        manifest = json.load(open(os.path.join(PIPE, 'sources.json')))
+        files, errors = catalog(manifest, data['years'], data['meta']['availability_year'])
+        errs += errors + verify_files(ROOT, PIPE, files)
+        reference_entry = files['inputs'].get('reference')
+        if not a.reference or not reference_entry or sha256(a.reference) != reference_entry['sha256']:
+            errs.append('--verify-sources requires the pinned independent reference file')
     for e in errs:
         print('ERROR:', e)
     if errs:

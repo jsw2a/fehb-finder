@@ -1,4 +1,4 @@
-"""Build fehb-compare/data.json from official OPM FEHB Public Use Files.
+"""Build the curated 27-ZIP FEHB Finder demo from official OPM and Census files.
 
 Usage (from the repository root):
 
@@ -16,7 +16,7 @@ What it does, in order:
      OPM service-area file plus the Census ZIP-to-county relationship file.
   5. Writes data.json in the format fehb-compare/app.js expects, with provenance.
 
-Rules for missing values (see pipeline/README.md):
+Rules for missing values:
   * deductible blank / "None" / "Not applicable"  -> 0   (OPM's tool shows "None")
   * out-of-pocket maximum blank                   -> null (unknown; shown as a dash)
   * HSA/HRA blank / "Not applicable"              -> 0
@@ -26,7 +26,6 @@ Rules for missing values (see pipeline/README.md):
 import argparse
 import csv
 import datetime as dt
-import hashlib
 import json
 import os
 import re
@@ -34,6 +33,8 @@ import sys
 from collections import defaultdict
 
 import pandas as pd
+
+from provenance import DEMO_ZIPS, catalog, metadata, sha256, source_path, verify_files
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIPE = os.path.join(ROOT, 'pipeline')
@@ -85,14 +86,6 @@ def benefit_value(field, v):
     return 0  # deductible / hsa: blank or "none" means $0
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        for chunk in iter(lambda: f.read(1 << 20), b''):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def read_xlsx(path):
     d = pd.read_excel(path, dtype=str)
     d.columns = [clean(c) for c in d.columns]
@@ -100,26 +93,10 @@ def read_xlsx(path):
 
 
 # ---------------------------------------------------------------- sources
-def load_sources(years):
+def load_sources(years, target=None):
     man = json.load(open(os.path.join(PIPE, 'sources.json')))
-    files = defaultdict(dict)
-    for s in man['opm_fehb_puf']:
-        if s['year'] in years:
-            files[s['year']][s['kind']] = s
-    for s in man['geography']:
-        files['geo'][s['kind']] = s
-    problems = []
-    for group in files.values():
-        for s in group.values():
-            p = os.path.join(ROOT, s['path'])
-            if not os.path.exists(p):
-                problems.append(f'missing: {s["path"]}')
-            elif sha256(p) != s['sha256']:
-                problems.append(f'checksum mismatch: {s["path"]}')
-    for y in years:
-        for k in ('rates', 'plan_key', 'benefits'):
-            if k not in files[y]:
-                problems.append(f'no {k} file listed for {y} in sources.json')
+    files, problems = catalog(man, years, target if target is not None else max(years))
+    problems += verify_files(ROOT, PIPE, files)
     if problems:
         raise BuildError('source verification failed:\n  ' + '\n  '.join(problems))
     return man, files
@@ -268,7 +245,11 @@ def build_plans(files, years, target, overrides, plan_pages, brochures):
             raise BuildError(f'{c} is "open only to specific groups" on OPM plan pages but has no eligibility override')
 
     for o in overrides['benefits']:
+        if o['year'] not in years:
+            continue
         for ec in o['codes']:
+            if ec not in by_code:
+                raise BuildError(f'override enrollment code missing: {ec} {o["year"]}')
             p = by_code[ec]
             key = f"{o['field']}_{o['year']}"
             if p[key] != o['puf_value']:
@@ -319,6 +300,31 @@ def read_service_area(path, label_for):
     return nationwide, statewide, countywide, ziplist, ziplist_county
 
 
+def candidate_counties(parts, opm):
+    """Return all plausible official counties; primary controls display state only."""
+    census = {c for c, area in parts.items() if area[0] > 0} or set(parts)
+    candidates = census | opm
+    if census:
+        primary = max(census & opm or census, key=lambda c: (*parts[c], c))
+    else:
+        primary = sorted(opm)[0] if opm else None
+    return candidates, primary
+
+
+def classify_availability(candidates, nationwide, direct, plans_in, county_names):
+    """County/state service is unqualified only when every candidate is covered."""
+    full = set(nationwide) | set(direct)
+    if candidates:
+        full |= set.intersection(*(plans_in(c) for c in candidates))
+    partial = defaultdict(set)
+    for c in sorted(candidates):
+        for pair in plans_in(c) - full:
+            partial[pair].add(county_names[c])
+    return ([[pc, opt] for pc, opt in sorted(full)] +
+            [[pc, opt, 'partial', '; '.join(sorted(cs))]
+             for (pc, opt), cs in sorted(partial.items())])
+
+
 def build_geography(files, target, plans, overrides):
     target_plans = {p['enrollment_code']: p for p in plans if p.get(f'emp_{target}') is not None}
 
@@ -328,8 +334,6 @@ def build_geography(files, target, plans, overrides):
 
     nw, sw, cw, zl, zl_county = read_service_area(os.path.join(ROOT, files[target]['service_area']['path']), label_for)
     census, county_names = load_census(os.path.join(ROOT, files['geo']['census_zcta_county']['path']))
-    legacy = json.load(open(os.path.join(ROOT, files['geo']['legacy_zip_county']['path'])))
-    remap = {k: v for k, v in overrides['county_fips_remap'].items() if not k.startswith('_')}
     valid_counties = set(county_names)
     for c in list(cw):
         if c not in valid_counties:
@@ -340,7 +344,10 @@ def build_geography(files, target, plans, overrides):
 
     military = {pre: code for code, pres in overrides['military_zip_prefixes'].items()
                 if not code.startswith('_') for pre in pres}
-    zips = sorted(set(census) | set(legacy) | set(zl))
+    zips = DEMO_ZIPS
+    missing = set(zips) - (set(census) | set(zl))
+    if missing:
+        raise BuildError(f'demo ZIPs missing from official sources: {sorted(missing)}')
     zip_sets, zip_state, zip_meta = {}, {}, {}
     stats = defaultdict(int)
     for z in zips:
@@ -351,60 +358,18 @@ def build_geography(files, target, plans, overrides):
             zip_meta[z] = {'primary': [], 'secondary': [], 'military': True}
             stats['military_apo_fpo'] += 1
             continue
-        # Candidate counties for this ZIP:
-        #   census: counties the Census ZCTA overlaps (land area of each overlap)
-        #   opm:    counties OPM's own service-area ZIP lists place this ZIP in
-        #   legacy: the single county in the legacy crosswalk (unknown provenance)
         parts = census.get(z, {})
-        opm = sorted(c for c in zl_county.get(z, ()) if c in valid_counties)
-        lc = legacy.get(z)
-        legacy_counties = [lc] if lc in valid_counties else list(remap.get(lc, []))
-        stats['zcta' if parts else 'not_zcta'] += 1
-        # Primary county - the county whose plans are shown as fully available:
-        #  1. the legacy county, when it is a single valid county that agrees with
-        #     Census (if a ZCTA) and with OPM's ZIP lists (if listed there);
-        #  2. otherwise the county OPM's ZIP lists give (several -> all of them);
-        #  3. otherwise the Census county with the largest land-area overlap;
-        #  4. otherwise every successor of an obsolete legacy code.
-        if (len(legacy_counties) == 1 and (not parts or lc in parts) and (not opm or lc in opm)):
-            primary = legacy_counties
-            stats['primary_legacy'] += 1
-        elif opm:
-            primary = [c for c in opm if not parts or c in parts] or opm
-            stats['primary_opm_ziplist'] += 1
-        elif parts:
-            primary = [max(parts, key=lambda c: (parts[c][0], parts[c][1], c))]
-            stats['primary_census'] += 1
-        else:
-            primary = legacy_counties
-            stats['primary_legacy_remapped' if primary else 'primary_none'] += 1
-        # Every other county the ZIP may touch: its plans are shown as "partial".
-        secondary = [c for c in sorted(set(parts) | set(opm) | set(legacy_counties)) if c not in primary]
-        if len(primary) > 1:
-            # A plan is certain only if offered in every primary county.
-            secondary = sorted(set(secondary) | set(primary))
-        full = set(nw) | zl.get(z, set())
-        if primary:
-            full |= set.intersection(*(plans_in(c) for c in primary))
-        elif legacy.get(z, '')[:2] in STATE_FIPS:
-            # county unknown (invalid legacy code): statewide plans of its state only
-            full |= sw.get(STATE_FIPS[legacy[z][:2]], set())
-            stats['state_only'] += 1
-        partial = defaultdict(set)
-        for c in secondary:
-            for k in plans_in(c) - full:
-                partial[k].add(county_names.get(c, c))
-        entries = [[pc, opt] for pc, opt in sorted(full)]
-        entries += [[pc, opt, 'partial', '; '.join(sorted(cs))] for (pc, opt), cs in sorted(partial.items())]
-        if partial:
+        opm = {c for c in zl_county.get(z, ()) if c in valid_counties}
+        candidates, primary = candidate_counties(parts, opm)
+        if not primary:
+            raise BuildError(f'{z}: no county in documented sources')
+        entries = classify_availability(candidates, nw, zl.get(z, ()), plans_in, county_names)
+        if any(len(e) == 4 for e in entries):
             stats['zips_with_partial'] += 1
         zip_sets[z] = entries
-        st_county = (primary or [legacy.get(z, '')])[0]
-        if st_county[:2] in STATE_FIPS:
-            zip_state[z] = STATE_FIPS[st_county[:2]]
-        elif zl_county.get(z):
-            zip_state[z] = STATE_FIPS.get(sorted(zl_county[z])[0][:2], '')
-        zip_meta[z] = {'primary': primary, 'secondary': secondary}
+        zip_state[z] = STATE_FIPS[primary[:2]]
+        zip_meta[z] = {'primary': [primary] if primary else [], 'candidates': sorted(candidates),
+                       'secondary': sorted(candidates - {primary})}
 
     # de-duplicate plan sets
     set_index, plan_sets, zip_index = {}, [], {}
@@ -414,17 +379,28 @@ def build_geography(files, target, plans, overrides):
             set_index[key] = len(plan_sets)
             plan_sets.append(entries)
         zip_index[z] = set_index[key]
-    stats['zips'] = len(zip_index)
+    stats['demo_zips'] = len(zip_index)
     stats['plan_sets'] = len(plan_sets)
     return plan_sets, zip_index, zip_state, dict(stats), zip_meta
 
 
 # ---------------------------------------------------------------- main
 def build(years, target, out_path):
-    man, files = load_sources(years)
-    overrides = json.load(open(os.path.join(PIPE, 'overrides.json')))
-    plan_pages = json.load(open(os.path.join(PIPE, 'inputs', f'opm_plan_pages_{target}.json')))
-    brochures = json.load(open(os.path.join(PIPE, 'inputs', f'brochures_{target}.json')))
+    _, files = load_sources(years, target)
+    data = assemble_data(files, years, target)
+    with open(out_path, 'w') as f:
+        json.dump(data, f, separators=(',', ':'))
+    return data
+
+
+def assemble_data(files, years, target):
+    # The caller must verify the source catalog before using it.
+    def read_input(kind):
+        return json.load(open(source_path(ROOT, PIPE, files['inputs'][kind]['path'])))
+
+    overrides = read_input('overrides')
+    plan_pages = read_input('plan_pages')
+    brochures = read_input('brochures')
     plans, per_year, applied = build_plans(files, years, target, overrides, plan_pages, brochures)
     plan_sets, zip_index, zip_state, geo_stats, _ = build_geography(files, target, plans, overrides)
 
@@ -440,12 +416,15 @@ def build(years, target, out_path):
         'years': years,
         'meta': {
             'rate_type': 'Non-Postal Active Federal Employees, Biweekly',
-            'source': 'OPM FEHB Public Use Files',
+            'source': 'OPM FEHB Public Use Files (demo extract: 27 ZIP codes)',
             'last_updated': dt.date.today().isoformat(),
             'availability_year': target,
             'generator': 'pipeline/build_data.py',
+            'demo': {'note': 'Curated demo built exclusively from OPM and Census sources; all plan records, 27 sample ZIP codes. Full site: https://www.fehbfinder.com/',
+                     'zips': list(DEMO_ZIPS)},
             'source_files': source_files,
-            'geography_sources': {k: {kk: v for kk, v in s.items() if kk != 'kind'} for k, s in files['geo'].items()},
+            'geography_sources': metadata(files['geo']),
+            'pipeline_inputs': metadata(files['inputs']),
             'geography_stats': geo_stats,
             'plan_counts': {str(y): len(per_year[y]) for y in years},
             'overrides_applied': applied,
@@ -457,8 +436,6 @@ def build(years, target, out_path):
             },
         },
     }
-    with open(out_path, 'w') as f:
-        json.dump(data, f, separators=(',', ':'))
     return data
 
 

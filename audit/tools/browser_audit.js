@@ -25,9 +25,7 @@ const overrides = JSON.parse(fs.readFileSync(path.join(ROOT, 'pipeline', 'overri
 
 const YEARS = data.years.slice(-3);
 const LATEST = YEARS[YEARS.length - 1];
-const ZIPS = ['22201', '20001', '10001', '02108', '15213', '30303', '60601', '77002', '80202', '98101',
-  '99501', '96813', '00901', '00680', '59001', '04730', '33101', '22121', '92331', '87102',
-  '76701', '89101', '44113', '92101', '84101', '09011', '96910'];
+const ZIPS = data.meta.demo.zips;
 const ENROLLMENTS = ['Self', 'Self Plus One', 'Self & Family'];
 
 // ---------- independent truth ----------
@@ -324,4 +322,5 @@ const click = (page, sel) => page.$eval(sel, el => el.click());
   const byWhat = {};
   for (const f of failures) byWhat[f.what] = (byWhat[f.what] || 0) + 1;
   console.log('failures by check:', JSON.stringify(byWhat));
+  if (checks.failed || consoleErrors.length) process.exitCode = 1;
 })().catch(e => { console.error(e); process.exit(1); });

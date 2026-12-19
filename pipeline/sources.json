@@ -1,5 +1,5 @@
 {
- "note": "Every file the pipeline reads. build_data.py refuses to run if a checksum differs.",
+ "note": "Public demo source catalog. Every input must pass SHA-256 verification before a rebuild.",
  "opm_fehb_puf": [
   {
    "year": 2024,
@@ -189,13 +189,30 @@
    "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
    "accessed": "2026-12-06",
    "sha256": "3ed41278d637dc249e0323306f68be8a6c234e3090f4de88ef328dee71aeaaaf"
+  }
+ ],
+ "pipeline_inputs": [
+  {
+   "kind": "overrides",
+   "path": "pipeline/overrides.json",
+   "sha256": "a3e7dce0e4dc22931ee70f226c08e6629ed810afe7ae280ada764f1be46a6df6"
   },
   {
-   "kind": "legacy_zip_county",
-   "path": "geo-data/legacy_zip_county.json",
-   "url": null,
-   "provenance": "Unknown. Inherited from the original repository (committed Feb 2026 as zip_county.csv; actually JSON). Used only as a fallback for ZIP codes that are not Census ZCTAs (PO Box / unique ZIPs, territories).",
-   "sha256": "a53538ac75bab14239fd22200d4c5297055246c21318737e487038f56893ed4e"
+   "kind": "plan_pages",
+   "path": "pipeline/inputs/opm_plan_pages_2027.json",
+   "sha256": "25502516896d24bb725222c81043ae31eff1afda13468b6f45fa67c9f2442505",
+   "year": 2027
+  },
+  {
+   "kind": "brochures",
+   "path": "pipeline/inputs/brochures_2027.json",
+   "sha256": "21695fa23fd476eab310caa00c13f52b07d1d6665428b821f6cd822a912327bd",
+   "year": 2027
+  },
+  {
+   "kind": "reference",
+   "path": "audit/reference_puf.json",
+   "sha256": "b8e9cb14fbf2f7028e1fa9442401a5f206dc4278c063c204c2c4bb8c45443dd7"
   }
  ]
 }
